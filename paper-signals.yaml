@@ -320,20 +320,13 @@ papers:
     status: technical_report
     year: 2026
     source: https://alaya-renderer-flash.alayalab.ai/
-    evidence: 'arXiv:2607.18703 标题“Generative World Renderer at the Speed of Play”，版本 仅 v1（2026-07-21）；comments 全文：“Project page: this https URL”，journal_ref 为空。（arXiv abs 页内容取自本次核验同日抓取的本地快照，逐字引用 comments/journal_ref） 注意 arXiv 题名为“Generative World Renderer at the Speed of Play”，图谱名 AlayaRenderer-Flash 未直接出现在题名。官方页为产品/演示页，正文只述 Real-time / Prompt-controllable / Physics-true / Infinite length 等特性，未见任何录用或论文状态声明；OpenReview 检索“AlayaRenderer-Flash”0 条。 截至2026-11-18未查到正式会议/期刊发表证据（不等于确认未发表）。 2026-11-19 复核：arXiv abs 页今日快照 comments/journal_ref 无发表字样，OpenReview 无同题会议记录，状态维持 technical_report。 2026-11-21 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索无同题记录（检索式为前九个实词）。状态维持 technical_report，截至 2026-11-21 未查到正式发表证据（不等于确认未发表）。 2026-11-22 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索命中「Generative World Renderer at the Speed of Play」，venue「ICLR 2027 Conference Withdrawn Submission」，forum ZSMFypzIuE。状态维持 technical_report，截至 2026-11-22 未查到正式发表证据（不等于确认未发表）。 2026-11-23 复核：OpenReview 题名检索命中 forum ZSMFypzIuE，题名「Generative World Renderer at the Speed of Play」，venue「ICLR 2027 Conference Withdrawn Submission」，即曾投 ICLR 2027 后撤回；撤回不构成发表，状态仍记 technical_report，档位 0。arXiv abs 页与 Crossref 题名检索均无正式发表字样。 2026-11-24 复核：arXiv 侧仍无发表字样；本条属产品/项目页或技术报告，本身不带会议或期刊属性，状态维持 technical_report。 2026-11-26 复核：重取 arXiv abs 页，comments 全文「Project page: this https URL」，journal_ref 空，无新增录用字样。 OpenReview notes/search 题名检索（term「AlayaRenderer-Flash Generative World Renderer at the Speed of Play」）返回 10 条，最近一条为『Generative World Renderer at the Speed of Play』（ICLR 2027 Conference Withdrawn Submission），题名与本文不符，不采信为同题记录。 2026-11-27 复核：重取 arXiv abs 页（当日快照），comments 原文「Project page: this https URL」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Generative World Renderer Speed Play」）无同题录用记录；Crossref 本轮只对无 arXiv 编号条目与新增条目执行，本条未跑。状态维持 technical_report，截至 2026-11-27 未查到正式发表证据（不等于确认未发表）。 2026-11-28 复核：重取 arXiv abs 页（当日快照），comments 原文「Project page: this https URL」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Generative World Renderer at the Speed of Play」）未给出与该题名对应的新录用记录。状态维持 technical_report，截至 2026-11-28 未查到正式发表证据（不等于确认未发表）。 2026-11-29 复核：arXiv export API 重取元数据，comments 原文「Project page: https://alaya-renderer-flash.alayalab.ai/」、journal_ref「空」；OpenReview 题名检索首条同题命中 forum ZSMFypzIuE，venue 原文「ICLR 2027 Conference Withdrawn Submission」；Crossref 严格过筛（题名≥5词、相似度≥0.85、2025 年后）无同题出版记录。维持技术报告，截至 2026-11-29 未查到正式发表证据（不等于确认未发表）。 2026-11-30 复核：重取 arXiv abs 页，comments 与 journal_ref 无新增发表字样；OpenReview 同题命中 forum ZSMFypzIuE，venue 原文「ICLR 2027 Conference Withdrawn Submission」；Crossref 本轮只覆盖无 arXiv 编号与新增条目，本条未跑。状态维持技术报告，截至 2026-11-30 未查到正式发表证据（不等于确认未发表）。'
+    evidence: '2026-12-01 复查：OpenReview 题名检索（term「Generative World Renderer at the Speed of Play」）首位命中 forum ZSMFypzIuE，venue 原文「ICLR 2027 Conference Withdrawn Submission」，即投稿后撤稿、未获录用；该记录作者含 Alaya Lab 的 Guixu Lin、Kaipeng Zhang、Zhixiang Wang，与本节点所属机构一致，题名与本节点标题副题逐字相同，判为同稿。状态仍记技术报告（arXiv 侧口径），截至 2026-12-01 未查到正式会议或期刊发表证据（不等于确认未发表）。历史记录：arXiv:2607.18703 标题“Generative World Renderer at the Speed of Play”，版本 仅 v1（2026-07-21）；comments 全文：“Project page: this https URL”，journal_ref 为空。（arXiv abs 页内容取自本次核验同日抓取的本地快照，逐字引用 comments/journal_ref） 注意 arXiv 题名为“Generative World Renderer at the Speed of Play”，图谱名 AlayaRenderer-Flash 未直接出现在题名。官方页为产品/演示页，正文只述 Real-time / Prompt-controllable / Physics-true / Infinite length 等特性，未见任何录用或论文状态声明；OpenReview 检索“AlayaRenderer-Flash”0 条。 截至2026-11-18未查到正式会议/期刊发表证据（不等于确认未发表）。 2026-11-19 复核：arXiv abs 页今日快照 comments/journal_ref 无发表字样，OpenReview 无同题会议记录，状态维持 technical_report。 2026-11-21 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索无同题记录（检索式为前九个实词）。状态维持 technical_report，截至 2026-11-21 未查到正式发表证据（不等于确认未发表）。 2026-11-22 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索命中「Generative World Renderer at the Speed of Play」，venue「ICLR 2027 Conference Withdrawn Submission」，forum ZSMFypzIuE。状态维持 technical_report，截至 2026-11-22 未查到正式发表证据（不等于确认未发表）。 2026-11-23 复核：OpenReview 题名检索命中 forum ZSMFypzIuE，题名「Generative World Renderer at the Speed of Play」，venue「ICLR 2027 Conference Withdrawn Submission」，即曾投 ICLR 2027 后撤回；撤回不构成发表，状态仍记 technical_report，档位 0。arXiv abs 页与 Crossref 题名检索均无正式发表字样。 2026-11-24 复核：arXiv 侧仍无发表字样；本条属产品/项目页或技术报告，本身不带会议或期刊属性，状态维持 technical_report。 2026-11-26 复核：重取 arXiv abs 页，comments 全文「Project page: this https URL」，journal_ref 空，无新增录用字样。 OpenReview notes/search 题名检索（term「AlayaRenderer-Flash Generative World Renderer at the Speed of Play」）返回 10 条，最近一条为『Generative World Renderer at the Speed of Play』（ICLR 2027 Conference Withdrawn Submission），题名与本文不符，不采信为同题记录。 2026-11-27 复核：重取 arXiv abs 页（当日快照），comments 原文「Project page: this https URL」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Generative World Renderer Speed Play」）无同题录用记录；Crossref 本轮只对无 arXiv 编号条目与新增条目执行，本条未跑。状态维持 technical_report，截至 2026-11-27 未查到正式发表证据（不等于确认未发表）。 2026-11-28 复核：重取 arXiv abs 页（当日快照），comments 原文「Project page: this https URL」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Generative World Renderer at the Speed of Play」）未给出与该题名对应的新录用记录。状态维持 technical_report，截至 2026-11-28 未查到正式发表证据（不等于确认未发表）。 2026-11-29 复核：arXiv export API 重取元数据，comments 原文「Project page: https://alaya-renderer-flash.alayalab.ai/」、journal_ref「空」；OpenReview 题名检索首条同题命中 forum ZSMFypzIuE，venue 原文「ICLR 2027 Conference Withdrawn Submission」；Crossref 严格过筛（题名≥5词、相似度≥0.85、2025 年后）无同题出版记录。维持技术报告，截至 2026-11-29 未查到正式发表证据（不等于确认未发表）。 2026-11-30 复核：重取 arXiv abs 页，comments 与 journal_ref 无新增发表字样；OpenReview 同题命中 forum ZSMFypzIuE，venue 原文「ICLR 2027 Conference Withdrawn Submission」；Crossref 本轮只覆盖无 arXiv 编号与新增条目，本条未跑。状态维持技术报告，截至 2026-11-30 未查到正式发表证据（不等于确认未发表）。'
     verification_confidence: medium
-    checked_at: '2026-11-30'
+    checked_at: '2026-12-01'
     checked_sources:
-    - https://arxiv.org/abs/2607.18703
-    - https://alaya-renderer-flash.alayalab.ai/
-    - https://api2.openreview.net/notes/search?term=AlayaRenderer-Flash&source=forum
-    - https://api2.openreview.net/notes/search?term=AlayaRenderer-Flash+Generative+World+Renderer+at+the+Speed+of+Play&source=forum
-    - https://api2.openreview.net/notes/search?term=AlayaRenderer-Flash+Generative+World+Renderer+at+the+Speed&source=forum&limit=10
-    - https://api2.openreview.net/notes/search?term=Generative+World+Renderer+at+the+Speed+of+Play&source=forum
-    - https://api2.openreview.net/notes/search?term=AlayaRenderer-Flash+Generative+World+Renderer+at+the+Speed+of+Play&source=forum&limit=10
-    - https://api2.openreview.net/notes/search?term=Generative+World+Renderer+Speed+Play&source=forum&limit=10
-    - https://api.crossref.org/works?query.bibliographic=Generative+World+Renderer+at+the+Speed+of+Play
     - https://api2.openreview.net/notes/search?term=Generative+World+Renderer+at+the+Speed+of+Play&source=forum&limit=10
+    - https://openreview.net/forum?id=ZSMFypzIuE
+    - https://alaya-renderer-flash.alayalab.ai/
     verification_outcome: no_publication_evidence
     blocker: 补充来源https://alaya-renderer-flash.alayalab.ai/返回502，未读取该站最新声明；arXiv和作者仓库已核对。
   alayaworld:
@@ -1419,23 +1412,18 @@ papers:
     track: workshop
     track_detail: CoRL 2026 Workshop PhysWM（全名 Bringing Physics Simulation and World Models Together for Robotic Manipulation，2026-11-12，Austin，https://www.corl.org/program/workshops）；OpenReview forum biEo1T1I2K venue 原文「CoRL 2026 Workshop PhysWM Poster」。workshop 不按主会晋档，档位 0
   graph-swap:
-    status: preprint
+    status: accepted
     year: 2026
-    source: https://export.arxiv.org/api/query?id_list=2611.06120,2611.07551,2611.07232,2611.04870,2611.00344,2611.02056,2611.09625,2611.11169,2611.11452
-    evidence: 'arXiv 2611.02056 comments 为空、无 journal_ref；OpenReview 与 CVPR2026 检索无匹配；截至核验日期维持 preprint。 2026-11-19 复核：arXiv abs 页今日快照 comments/journal_ref 无发表字样，OpenReview 无同题会议记录，状态维持 preprint。 2026-11-21 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索只命中同名不同文或疑似改名的记录（What can VLMs Do for Zero-shot Embodied Task Planning?（MFM-EAI@ICML2024 Poster）；What can VLMs Do for Zero-shot Embodied Task Planning?（ICML 2024 Workshop on LLMs and Cognition Poster）），没有作者与编号可对应，未据此改状态。状态维持 preprint，截至 2026-11-21 未查到正式发表证据（不等于确认未发表）。 2026-11-22 复核：arXiv abs 页 comments/journal_ref 无新增发表字样；OpenReview 题名检索（term「Do Embodied VLMs Actually Use Their Scene-Graph」）无同题记录。状态维持 preprint，截至 2026-11-22 未查到正式发表证据（不等于确认未发表）。 2026-11-23 复核：重取 arXiv abs 页，comments 与 journal_ref 无新增发表字样。OpenReview 题名检索命中均为同名或近名不同文，未采信。Crossref 题名检索无出版匹配。 2026-11-24 复核：重取 arXiv abs 页，comments 与 journal_ref 无新增发表字样；OpenReview 题名检索与 Crossref query.bibliographic 检索均未给出与该题名对应的正式发表记录。状态维持 preprint，截至 2026-11-24 未查到正式发表证据（不等于确认未发表）。 2026-11-26 复核：重取 arXiv abs 页，comments 全文「空」，journal_ref 空，无新增录用字样。 OpenReview notes/search 题名检索（term「Do Embodied VLMs Actually Use Their Scene-Graph Memory」）返回 10 条，最近一条为『SnapMem: Snapshot-based 3D Scene Memory for Embodied  Exploration and 』（ICLR 2025 Conference Withdrawn Submission），题名与本文不符，不采信为同题记录。 2026-11-27 复核：重取 arXiv abs 页（当日快照），comments 原文「空」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Embodied VLMs Actually Use Scene-Graph Memory」）无同题录用记录；Crossref 本轮只对无 arXiv 编号条目与新增条目执行，本条未跑。状态维持 preprint，截至 2026-11-27 未查到正式发表证据（不等于确认未发表）。 2026-11-28 复核：重取 arXiv abs 页（当日快照），comments 原文「空」，journal_ref「空」，无新增录用字样；OpenReview api2 notes/search 题名检索（term「Do Embodied VLMs Actually Use Their Scene-Graph Memory」）未给出与该题名对应的新录用记录。状态维持 preprint，截至 2026-11-28 未查到正式发表证据（不等于确认未发表）。 2026-11-29 复核：arXiv export API 重取元数据，comments 原文「空」、journal_ref「空」；OpenReview 题名检索最高相似度 0.52（Modeling Dynamic Environme），题名不符，无同题记录；Crossref 本轮限流未覆盖。维持预印本，截至 2026-11-29 未查到正式发表证据（不等于确认未发表）。 2026-11-30 复核：重取 arXiv abs 页，comments 与 journal_ref 无新增发表字样；OpenReview 题名检索无同题记录；Crossref 本轮只覆盖无 arXiv 编号与新增条目，本条未跑。状态维持预印本，截至 2026-11-30 未查到正式发表证据（不等于确认未发表）。'
-    verification_confidence: high
-    checked_at: '2026-11-30'
+    source: https://openreview.net/forum?id=CcSsgV6XxX
+    evidence: 2026-12-01 复查：OpenReview 题名检索（term「Do Embodied VLMs Actually Use Their Scene-Graph Memory」）首位命中同题 forum CcSsgV6XxX，venue 原文「CoRL 2026 Workshop SISREN」，题名逐字一致；该检索结果未返回 authors 字段，未能逐位核对作者，故置信度记 medium。workshop 不等同主会，赛道记 workshop，不启用档位。
+    verification_confidence: medium
+    checked_at: '2026-12-01'
     checked_sources:
-    - https://export.arxiv.org/api/query?id_list=2611.06120,2611.07551,2611.07232,2611.04870,2611.00344,2611.02056,2611.09625,2611.11169,2611.11452
-    - https://api2.openreview.net/notes/search?term=Do%20Embodied%20VLMs%20Actually%20Use%20Their%20Scene-Graph%20Memory&source=forum
-    - https://openaccess.thecvf.com/CVPR2026
-    - https://api2.openreview.net/notes/search?term=Do+Embodied+VLMs+Actually+Use+Their+Scene-Graph+Memory&source=forum
-    - https://api2.openreview.net/notes/search?term=Do+Embodied+VLMs+Actually+Use+Their+Scene-Graph&source=forum&limit=10
-    - https://arxiv.org/abs/2611.02056
     - https://api2.openreview.net/notes/search?term=Do+Embodied+VLMs+Actually+Use+Their+Scene-Graph+Memory&source=forum&limit=10
-    - https://api2.openreview.net/notes/search?term=Embodied+VLMs+Actually+Use+Scene-Graph+Memory&source=forum&limit=10
-    - https://api2.openreview.net/notes/search?term=Do+Embodied+VLMs+Actually+Use+Their+Scene-Graph+Memory?&source=forum&limit=10
-    verification_outcome: no_publication_evidence
+    - https://openreview.net/forum?id=CcSsgV6XxX
+    verification_outcome: confirmed_publication
+    name: CoRL
+    track: workshop
   grome:
     status: submitted
     year: 2026
@@ -6914,6 +6902,190 @@ papers:
     - https://api2.openreview.net/notes/search?term=Faster+and+Better+Query+FBQ+Learning+Future-Position+Probes&source=forum&limit=10
     - https://api.crossref.org/works?query.bibliographic=Faster%20and%20Better%20Query%20FBQ%20Learning%20Future-Position%20Probes
     checked_at: '2026-11-30'
+  memorenderer:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.37359
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 返回该编号元数据（2026-11-27 提交），comments 原文「18 pages, including supplementary material. Ming Lin and Li Yin contributed equally. Project page: https://dantargaryen.github.io/memorenderer-project-page/」，无录用或 journal_ref 字样；OpenReview 题名检索返回十条近题（Vid-CamEdit、World Tracing 等），题名不符，无同题记录；Crossref query.bibliographic 严格过筛（≥5 词、sim≥0.85）无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.37359
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  camcanvas:
+    status: preprint
+    name: ICLR 2027 (Withdrawn)
+    year: 2026
+    track: unknown
+    source: https://openreview.net/forum?id=3X3ebgRl2X
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: 2026-12-01 入库即核验：OpenReview 题名检索命中同题 forum 3X3ebgRl2X，venue 原文「ICLR 2027 Conference Withdrawn Submission」，即投稿后撤稿、未获录用；arXiv export API 的 comments 与 journal_ref 均为空；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.36476
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    - https://openreview.net/forum?id=3X3ebgRl2X
+    checked_at: '2026-12-01'
+  mundo:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.37932
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-27 提交），comments 与 journal_ref 均为空；OpenReview 题名检索十条命中里最近的是 MUNDO: A Multiresolution Generative Framework（ICLR 2027 投稿，时空降尺度，非本文）与 Parallel Stochastic Gradient-Based Planning for World Models，题名与主题不符；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.37932
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  videocos:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.35375
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-26 提交），comments 原文「the first two authors contribute equally; homepage: https://videocos.github.io/」，无录用字样；OpenReview 题名检索十条命中均为其他论文（VURF、RoboSafe 等），无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.35375
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  indoormem:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.35610
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-26 提交），comments 原文「Project page: https://riga2.github.io/indoormem」，无录用字样；OpenReview 题名检索命中 Floorplan2Guide、Floorplan-Aware Camera Poses 等近题，无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.35610
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  revisit-evidence:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.37026
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: 2026-12-01 入库即核验：arXiv export API 元数据（2026-11-27 提交），comments 与 journal_ref 均为空；OpenReview 题名检索十条命中均为近题（Spatia、Any Time Any Space、Visual Agentic Memory），无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.37026
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  proxyverse:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.36315
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-26 提交），comments 原文「20 pages, 9 figures. Project page: https://garfield-kh.github.io/ProxyVerse/」（该项目页已 302 迁到 ProxyVerse-15K），无录用字样；OpenReview 题名检索命中 Harness Scaling、π-EGO 等近题，无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.36315
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  longwm-bench:
+    status: submitted
+    name: ICLR 2027
+    year: 2026
+    track: unknown
+    source: https://openreview.net/forum?id=8mD5ZUCb6Q
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: 2026-12-01 入库即核验：OpenReview 题名检索命中同题 forum 8mD5ZUCb6Q，venue 原文「ICLR 2027 Conference Submission」，题名逐字一致；作者未逐位核对，按 medium 之上但不晋档处理，赛道记 unknown；arXiv comments 原文「45 pages, 19 figures, 13 tables」，无录用字样；Crossref 严格过筛无同题出版记录。截至 2026-12-01 只有投稿记录、无录用决定。
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.36088
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    - https://openreview.net/forum?id=8mD5ZUCb6Q
+    checked_at: '2026-12-01'
+  continuo:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.37030
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: 2026-12-01 入库即核验：arXiv export API 元数据（2026-11-27 提交），comments 与 journal_ref 均为空；OpenReview 该检索式返回 0 条（同题无记录，空结果不等于未发表）；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.37030
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  hierarchy-in-motion:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.35268
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-25 提交），comments 原文「27 pages, project page: https://tharindu-nirmal.github.io/HierarchyInMotion/」，无录用字样；OpenReview 题名检索十条命中均为其他论文（Real-Time Motion-Controllable Autoregressive Video Diffusion、PointSTAR 等），无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.35268
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  zenattention:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.35314
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-25 提交），comments 原文「22 pages, 11 figures Code: https://github.com/wrencanfly/ZenAttention」，无录用字样；OpenReview 该检索式返回 0 条（同题无记录，空结果不等于未发表）；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.35314
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  rirope:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.37952
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: 2026-12-01 入库即核验：arXiv export API 元数据（2026-11-27 提交），comments 原文「Work in progress」，journal_ref 为空；OpenReview 题名检索十条命中均为其他稀疏注意力论文（Native Sparse Attention、VideoNSA 等），无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.37952
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
+  boschdreams-7v:
+    status: preprint
+    name: ''
+    year: 2026
+    track: ''
+    source: https://arxiv.org/abs/2611.36334
+    verification_confidence: high
+    verification_outcome: no_publication_evidence
+    evidence: '2026-12-01 入库即核验：arXiv export API 元数据（2026-11-26 提交），comments 原文「Technical Reports Homepage: https://jiangchaokang.github.io/boschdreams-7v-report」，无录用或 journal_ref 字样；OpenReview 题名检索十条命中均为其他环绕视图论文（SV-WAM、GAIA-2 等），无同题记录；Crossref 严格过筛无同题出版记录。截至 2026-12-01 未查到正式发表证据（不等于确认未发表）。'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2611.36334
+    - https://api2.openreview.net/notes/search?source=forum&limit=10
+    - https://api.crossref.org/works?query.bibliographic=
+    checked_at: '2026-12-01'
 project_shortlist:
   位置时间寻址:
     worldtrace: 优先读：把记忆内容与位置地址分开，借鉴分布内虚拟位置重写；适合先做推理期位置消融。
