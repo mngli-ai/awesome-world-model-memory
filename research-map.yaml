@@ -19855,3 +19855,618 @@ nodes:
   - 少步蒸馏
   - 分块因果缓存
   - 动作条件控制
+- id: playrender
+  title: PlayRender
+  arxiv: '2611.38025'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 神经渲染器
+  parent: solarrenderer
+  link_strength: 与 solarrenderer 同为「结构代理当输入、四步块因果学生出画面」，那条面向任意参考渲染，这条把控制与目标潜变量塞进同一帧、用一张掩码同时因果化，并把参考图留作注意力 sink。
+  training: 需训
+  status: 速读
+  one_liner: 引擎出代理，四步块因果渲成游戏画面
+  mechanism: 游戏引擎先把无纹理三维代理栅格化，发生了什么（运动、接触）由仿真决定，长什么样由首帧与角色参考图决定；双向教师在视频扩散 Transformer 里把控制与目标潜变量打包进同一潜帧学映射，再蒸馏成块因果四步学生，控制与目标共享潜帧使一张掩码同时因果化，学生逐块只读过去与当前控制，参考图留在缓存里当注意力 sink。
+  key_numbers:
+  - 两名未见角色上学生与教师差在 1.0 dB PSNR 内，耗时少 11.7×
+  - 一步档单 A100 4.5 FPS；摘要另称 17 FPS「高于实时」，未注明硬件
+  - 同类尺寸、未在本数据上训练的已发布渲染器平均落后 3.7 dB
+  - 两人剪影交界处，武器或肢体落在正确帧与位置的像素度量：学生 68%，对比 4 到 14%
+  - 十人盲评学生漏报 16%，对比 51% 与 65%；学生完整显示只有 31%（真值 95%）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.38025
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 PlayRender: Streaming Neural Rendering for Interactive Worlds；无项目页，演示只以附录视频给出故 media 留空；摘要自认遮挡交界处仍远低于真值。'
+  tags:
+  - 代理渲染
+  - 四步蒸馏
+  - 参考sink
+  explain: 这条与我在 SolarRenderer 上做的事几乎同构：引擎代理定内容、四步块因果学生出画面、少步蒸馏。它多给我两个东西。一是控制与目标共享同一潜帧，因此一张掩码就能把两者同时因果化，不用分别处理条件流与目标流的因果结构；二是参考图不逐帧 warp，而是留成注意力 sink，一分钟 rollout 里外观漂移靠这个压住。它把「代理够不够准」量到两人剪影交界那一小块，68% 对 4 到 14% 这个对比说明代理的分辨率瓶颈不在整图 PSNR 上。要扣的是它自己承认完整显示武器只有 31%，真值 95%，也就是说结构条件渲染在细长快速运动物上仍然丢东西，这一点和我在 6 块窗口上看到的失效同源。
+  detail:
+    position: 把游戏仿真渲成游戏级画面，既要画面严格跟随仿真（运动与接触不跑偏），又要边跑边出，不能等整段仿真算完。
+    io: 输入是引擎栅格化出的无纹理三维代理、首帧与角色/场景参考图；输出是逐块生成的游戏画面；中间产物是控制与目标共享同一潜帧的视频潜变量、块因果四步学生，以及作为注意力 sink 的参考缓存。
+    steps:
+    - 引擎栅格化无纹理三维代理，运动与接触由仿真给出。
+    - 双向教师在视频扩散 Transformer 里把控制潜变量与目标潜变量打包进同一帧。
+    - 控制与目标共享潜帧，一张掩码即可同时因果化，据此蒸馏块因果四步学生。
+    - 学生逐块生成，只读过去与当前控制。
+    - 参考图留在缓存里当注意力 sink，长 rollout 抑制外观漂移。
+    formulas: []
+    train: 需训：双向教师学控制，再蒸馏成块因果四步学生。
+    diff: 与 solarrenderer 都是结构条件加四步块因果，那条用任意结构输入做参考渲染，这条控制与目标同帧打包、参考图只当 sink；与 streamrender-h3 都用引擎代理驱动渲染，那条走语义图流实时驱动 H3，这条给出蒸馏配方与剪影交界处的像素级度量。
+    limits: 需训；评测只在两名未见角色的引擎渲染上；十人盲评里学生完整显示武器仅 31%（真值 95%）；无项目页与开源。
+    has_abstract: true
+  concepts:
+  - 结构条件渲染
+  - 少步蒸馏
+  - 分块因果缓存
+  - 动作条件控制
+  - 代码定状态
+- id: navcwm
+  title: NavCWM
+  arxiv: '2611.41729'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 代码定状态
+  parent: streamrender-h3
+  link_strength: 与 streamrender-h3 都是「代码跑世界、视频模型只渲染」，那条用语义图流实时驱动，这条把可执行场景代码当空间记忆，并给出代理形态的消融。
+  training: 免训
+  status: 速读
+  one_liner: 代码前端写场景，冻结渲染器出画面
+  mechanism: 用可执行 3D 场景代码把语义路径规划与视觉渲染拆开：代码前端据历史自我中心观测与语言指令合成场景程序，再拿观测视图对程序做视觉修正，之后由程序投影出结构代理交给冻结视频生成器，或直接走 3D Gaussian Splatting 做新视角合成，路径在程序层规划成无碰撞。
+  key_numbers:
+  - Target-Bench 上把冻结视频渲染器的加权总分从 0.277 抬到 0.503
+  - 同一份场景代码与代理零样本迁移到另外两个冻结渲染器，结果可比
+  - 代理消融：完整无纹理三维几何优于稀疏地标、单平面运动与彩色网格
+  self_measured: []
+  media:
+  - https://chenhongjin811.github.io/NavCWM/static/videos/gallery_133.mp4
+  links:
+  - https://arxiv.org/abs/2611.41729
+  - https://chenhongjin811.github.io/NavCWM/
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering；摘要称是首个面向导航的代码世界模型；演示取项目页 gallery 首条，已验 200 与 video/mp4。'
+  tags:
+  - 代码定状态
+  - 冻结渲染
+  - 代理消融
+  explain: 这条是我主线的一个干净实例：代码写场景、代理喂冻结渲染器、渲染器完全不训。0.277 到 0.503 的提升全来自代码前端与代理质量，这点对我来说比绝对值重要，因为它把「收益到底来自哪里」隔离出来了。它最有价值的一句是消融结论：完整无纹理三维几何比稀疏地标、单平面运动、彩色网格都好，说明代理的收益不是「多给了颜色或纹理」，而是几何完整性——这正好回答我在 proxy 一路上的取舍：该加密几何而不是加外观。另一个可用点是它把同一个场景代码同时接到冻结生成器与 3DGS 两个后端，后端可换这件事我在 SolarRenderer 复现里一直没做。
+  detail:
+    position: 具身导航要规划到语义目标，视频世界模型却把空间状态与外观耦在像素或 latent rollout 里，容易出现模式崩塌与跨域失效。
+    io: 输入是历史自我中心观测与语言指令；输出是无碰撞路径，可选再渲染未来画面；中间产物是可执行 3D 场景程序、程序投影出的结构代理。
+    steps:
+    - 代码前端据历史观测与指令合成场景程序。
+    - 用观测视图对程序做视觉修正。
+    - 程序投影成结构代理，交给冻结视频生成器，或直接走 3DGS 新视角合成。
+    - 在程序层规划无碰撞路径。
+    - 代理消融对比完整三维几何、稀疏地标、单平面运动与彩色网格。
+    formulas: []
+    train: 免训：代码前端与后端渲染器都不训，只做程序合成与修正。
+    diff: 与 streamrender-h3 都是代码跑世界、模型只渲染，那条实时驱动 H3，这条把代码当可执行空间记忆并给出代理形态消融；与 eidetic-code-wm 都写读分离，那条外观存高斯记忆，这条外观交给参考图或 3DGS。
+    limits: 导航域专用；主结果在 Target-Bench 单一基准；代码前端依赖 VLM；真实场景只做定性对比。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 结构条件渲染
+  - 训练无关
+  - 显式3D缓存
+  - 动作条件控制
+- id: ref-renderer
+  title: Ref-Renderer
+  arxiv: '2611.41277'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 神经渲染器
+  parent: eidetic-code-wm
+  link_strength: 与 eidetic-code-wm 都把外观从几何里拆出来单独存，那条用高斯外观记忆写读分离，这条用资产库加单帧锚定，省掉逐帧画布。
+  training: 需训
+  status: 速读
+  one_liner: 外观存资产库，代理只管运动
+  mechanism: 把时变结构代理统一成连续几何流，跨帧运动与遮挡由几何流负责，外观独立成缓存资产库；每个资产用单帧锚定自己的代理，锚定把连续坐标映射进目标框、落在主干原生 3D RoPE 空间，走未改动的联合自注意力，因此不必把参考 warp 成逐帧画布，外观 token 与片长解耦。
+  key_numbers:
+  - 266 条真实片段上参考保真度追平密集逐帧画布，外观 token 少 38×
+  - 仅凭粗几何即可完成相机控制
+  - 外观 token 与片长解耦后支持资产模块化编辑与推理时 token 预算上的弹性读出
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.41277
+  - https://aawangas.github.io/ref-renderer/
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Ref-Renderer: Beyond Geometric Proxies for Appearance-Aware Video Worlds；项目页无直链 mp4（演示由脚本装载）故 media 留空；摘要未写训练配置细节。'
+  tags:
+  - 外观资产库
+  - RoPE锚定
+  - 代理饱和
+  explain: 这条直接打我 proxy 路线的一个盲点：几何代理能把布局和运动说清楚，但说不了「这个实例长什么样」，尤其同类多实例。它的解法是把外观做成独立资产库，每个资产用单帧锚定进目标框的 3D RoPE 坐标，而不是把参考图 warp 成逐帧画布。后者的问题是 token 随片长线性涨、还把编码绑死在某一条轨迹上，跟我做长视频外推时的预算约束正冲突。38× token 减少是它最硬的数字。反过来看，它承认几何代理在「首帧外新出现的物体」上无解，这与我复现里代理缺区域就是空白的情况一致，所以这条给的是补丁而不是替代：几何流管运动，资产库管身份。
+  detail:
+    position: 代码世界模型沿相机路径探索时，几何代理只管布局与运动，外观靠首帧与文本；一旦探索到首帧外的新区域，新出现的物体没有参考，同类多实例也分不清身份。
+    io: 输入是时变结构代理、单帧参考资产与相机路径；输出是参考保真的视频；中间产物是连续几何流、外观资产库与资产到代理的单帧锚定。
+    steps:
+    - 把时变结构代理统一成连续几何流，跨帧运动与遮挡由它负责。
+    - 外观独立成资产库，每个资产单帧锚定自己的代理。
+    - 锚定把连续坐标映射进目标框，落在主干原生 3D RoPE 空间。
+    - 走未改动的联合自注意力，参考不进逐帧画布。
+    - 外观 token 与片长解耦，支持资产编辑与弹性 latent 读出。
+    formulas: []
+    train: 需训（摘要未写训练配置，仅说明沿用主干原生 3D RoPE 与联合自注意力）。
+    diff: 与 eidetic-code-wm 都写读分离地存外观，那条用高斯外观记忆，这条用资产库加单帧锚定；与 solarrenderer 都吃结构条件，那条没有外观资产这一路。
+    limits: 266 条真实片段；每个资产仍需单帧参考；摘要未给相机控制误差绝对值。
+    has_abstract: true
+  concepts:
+  - 结构条件渲染
+  - 显式3D缓存
+  - 几何对应编码
+  - 代码定状态
+  - 位姿对齐检索
+- id: memento-pixel-cache
+  title: Memento
+  arxiv: '2611.40215'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 框架层
+  branch: 符号状态
+  parent: stateweaver
+  link_strength: 与 stateweaver 都把显式状态外化后再生成，那条把审片发现的状态差写成资产新版本，这条把过程状态直接画进像素、由模型自己读写。
+  training: 需训
+  status: 速读
+  one_liner: 把中间状态画进画面当缓存
+  mechanism: 把推理过程的隐藏状态（累加和、物体位姿、球速）渲染进帧，做成可见缓存；再用带该缓存渲染的视频做 image-to-video 微调，推理时按短趟生成，每趟只条件在上一趟最后一帧与不变指令上，于是每趟都从「已经显示全部已算内容」的帧出发，只走下一步。
+  key_numbers:
+  - 视界 4 平均成功率从单趟的 0.16 提到 Wan2.2-TI2V-5B 上的 0.66
+  - 视界 8 保 0.54，单趟掉到 0.07
+  - 视界 4 的增益可迁移到 LongCat-Video
+  - 固定训练实例与帧数时，有缓存无链、有链无缓存在每个任务与两个底座上都差于合体
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.40215
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Memento: Long-Horizon Reasoning in Video Generation by Writing States into Pixels；无项目页，media 留空；物理任务增益最小，因速度在单帧里藏不住。'
+  tags:
+  - 像素当状态
+  - 分段续写
+  - 免改架构
+  explain: 我的三问里「历史存在哪里」通常答在 KV、在几何库、在权重，这条给了第四种：存在像素里。它的做法是把累加和、位姿、速度渲染进画面，再让模型自己读写，等于用一个可见的、可被人检查的载体替掉隐式潜状态。免改架构这点对我有用——只做 image-to-video 微调就能上。视界 8 从 0.07 到 0.54 说明链式续写把误差累积切断在每趟边界上，和我用六块窗口切流的动机同源，但它是用「最后一帧当唯一条件」实现，比我更激进。要注意它的短板恰是我关心的：物理任务里速度藏不住，增益最小，说明载体能装什么取决于任务能不能把状态画出来。
+  detail:
+    position: 视频生成做多步推理时，一次去噪联合出全部帧，任何中间结果都要等依赖它的后续步骤算完才被固定，推理链一长就崩。
+    io: 输入是首帧与指令；输出是带可见缓存的视频；中间产物是画进画面的隐藏状态与逐趟衔接用的最后一帧。
+    steps:
+    - 设计任务相关的可见缓存，把过程状态渲染进帧。
+    - 用带该缓存渲染的视频做 image-to-video 微调，不改架构。
+    - 推理时按短趟生成，每趟只条件在上一趟最后一帧与不变指令上。
+    - 每趟从已显示全部已算内容的帧出发，只走一步。
+    - 消融：固定实例与帧数，比较只有缓存、只有链、以及合体三种。
+    formulas: []
+    train: 需训：只做 image-to-video 微调。
+    diff: 与 state-world-models 都把状态外化再生成，那条用可执行规则维护状态机，这条把状态画进像素由模型自读写；与 context-forcing 都靠更长的历史条件，那条在 KV 上做长上下文，这条把历史压成一张可见的画。
+    limits: 六个程序化生成任务的算术、空间与物理推理；物理任务增益最小；需要任务特定的缓存设计。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 长上下文扩展
+  - 训练无关
+- id: statestream
+  title: StateStream
+  arxiv: '2611.40451'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 框架层
+  branch: 符号状态
+  parent: layerrecall
+  link_strength: 与 layerrecall 都是「先判要什么再取」，那条在层间路由 KV，这条用持久状态程序把提示翻译成执行计划，再去实体索引的参考帧上做局部修订。
+  training: 免训
+  status: 速读
+  one_liner: 状态程序当地址，实体索引取参考
+  mechanism: 在冻结视频生成器上做世界状态推理与规划，不做任务特定训练：持久状态程序解析依赖记忆的交互提示并构造带动作依赖的执行计划，状态引导的记忆控制把持久文本条件与实体索引视觉参考的访问、局部修订协调起来，反馈引导的执行则检查生成帧、区分「请求的改动」与「已接受的视觉证据」，据此推进步骤并更新记忆。
+  key_numbers:
+  - 摘要只给相对结论：交互成功率与长时程状态保持提升，视觉质量可比（无具体数值）
+  - 配自建评测协议：定时交互提示加视觉结果核对，含因果与条件任务、成对交互评测
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.40451
+  - https://colezwhy.github.io/statestream-page/
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 StateStream: Agentic World-State Reasoning and Control for Interactive Long Video Generation；项目页演示由脚本装载，media 留空；摘要零具体指标数字，关键数字待读正文。'
+  tags:
+  - 状态程序
+  - 实体索引
+  - 反馈核对
+  explain: 这条和我的架构最像：状态是程序、记忆按实体索引存取、生成器冻结。它有三处可借。第一，它把「用户要求改什么」与「画面里已经接受了什么」分开，反馈引导那一步只在视觉证据被接受后才更新记忆，这正好对应我遇到的「提示说要改但代理没变，缓存却记成变了」的假更新。第二，记忆访问是按实体索引而不是按时间窗口，这在我的 code→proxy 一路里可以直接映射成「按物体 id 去取历史块」。第三，它整条链路免训，说明状态程序承担的推理量足以替代一部分微调。缺点是摘要一个数字都没有，效果只能等正文，所以只判中。
+  detail:
+    position: 交互式长视频要一边追踪演化的世界一边推断用户交互的后果，光有视觉一致不够，还要在上下文里解释交互提示并把效果保持下去。
+    io: 输入是交互提示流与已生成画面；输出是长视频与状态更新；中间产物是持久状态程序、实体索引的视觉参考与带动作依赖的执行计划。
+    steps:
+    - World-State Planning 用持久状态程序解析依赖记忆的提示，构造执行计划。
+    - State-Guided Memory Control 协调持久文本条件与实体索引参考的访问、局部修订。
+    - Feedback-Guided Execution 检查生成帧，区分请求的改动与已接受的视觉证据。
+    - 据核对结果推进步骤并更新记忆。
+    - 整链挂在冻结生成器上，另配定时交互提示的评测协议。
+    formulas: []
+    train: 免训：冻结视频生成器，只做状态程序与记忆控制。
+    diff: 与 layerrecall 都是先判再取，那条在层间路由 KV，这条按实体索引取参考帧并做局部修订；与 weave-forcing 都靠 LLM 拆提示取记忆，那条按角色背景分路，这条把状态当唯一事实源。
+    limits: 摘要零具体数字；评测协议为自建；依赖外部 LLM 的提示解释质量。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 检索增强
+  - 学习路由
+  - 训练无关
+  - 动作条件控制
+- id: semantic-forcing
+  title: Semantic Forcing
+  arxiv: '2611.41909'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: memlearner
+  link_strength: 与 memlearner 都是查询驱动的记忆读取，那条学 query token 去问上下文，这条用语义 token 序列当检索键，并把语义演化交给语言模型规划。
+  training: 需训
+  status: 速读
+  one_liner: 语义演化当检索键，长程不跑偏
+  mechanism: 在因果视频合成里加一路高层语义演化建模：自回归语言模型规划器持续预测时空对齐的视觉语义 token，用上下文感知的思维链把新指令与演化中的视觉上下文接起来；因果扩散 Transformer 渲染器据流式语义出视频块，渲染时用语义引导的记忆检索保长程一致。
+  key_numbers:
+  - 自建 EventVid：2.5M 单事件视频 + 245K 多事件视频，带细粒度标注
+  - 摘要只给定性结论（语义连贯、指令跟随、画质优于现有流式方法），无数值
+  self_measured: []
+  media:
+  - https://hjrphoebus.github.io/Semantic-Forcing/assets/01_live_interaction/ours/ours_case01.mp4
+  links:
+  - https://arxiv.org/abs/2611.41909
+  - https://hjrphoebus.github.io/Semantic-Forcing/
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation；演示取项目页 live interaction 首条，已验 200 与 video/mp4；摘要无数值指标。'
+  tags:
+  - 语义键
+  - 流式交互
+  - 思维链规划
+  explain: 它把「取什么历史」的判据从视觉相似度换成语义演化：规划器先预测一串语义 token，渲染器再按这串语义去检索记忆。对我的意义在于地址的语义化——我用六块窗口时取错往往是因为窗口本身没有语义，只有时间位置；如果检索键是「当前事件进行到哪一步」，取错率应该下降。另外它明确区分两种失效：跨事件转场不合理、事件内行为重复，这在长视频里是两个不同病，我复现时的失效也需要分开记。它需要训练，且摘要完全没数字，所以只按中相关入库。
+  detail:
+    position: 因果视频扩散做流式交互时，跨事件转场不合理、事件内行为反复，缺显式语义推理与长程规划。
+    io: 输入是连续文本指令；输出是流式视频块；中间产物是时空对齐的视觉语义 token、带思维链的规划与语义引导的检索记忆。
+    steps:
+    - 语言模型规划器持续预测时空对齐的视觉语义 token。
+    - 用上下文感知思维链把新指令与演化中的视觉上下文接起来。
+    - 因果扩散 Transformer 据流式语义渲染视频块。
+    - 渲染时用语义引导的记忆检索保长程一致。
+    - 构建 EventVid 数据集支撑训练。
+    formulas: []
+    train: 需训：规划器与因果渲染器都训，另建 EventVid。
+    diff: 与 memlearner 都是查询驱动检索，那条学 query token，这条用语义 token 序列当键；与 context-forcing 都做长上下文，那条在训练侧把全程历史喂给教师。
+    limits: 摘要无数值指标；EventVid 自建；语义 token 质量受规划器限制。
+    has_abstract: true
+  concepts:
+  - 检索增强
+  - 学习路由
+  - 流式分块推理
+  - 动作条件控制
+- id: causal-self-forcing
+  title: Causal Self Forcing
+  arxiv: '2611.38678'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 训练侧
+  branch: 因果蒸馏
+  parent: causal-forcing
+  link_strength: 与 causal-forcing 都在纠因果蒸馏的做法，那条让教师与学生的因果结构对齐，这条不改结构，只把教师的打分挪到重噪声历史上下文下。
+  training: 需训
+  status: 速读
+  one_liner: 因果教师只打分不采样，少步更稳
+  mechanism: 指出 DMD 里因果教师从不自己出视频、只给学生 rollout 打分，因此误差传播可以通过「不在干净但已漂移的上下文下打分」来规避：让学生 rollout 在重噪声的历史上下文下被 Diffusion-Forcing 教师评分，rollout 误差被掩住而非传播，据此得到 Causal Self Forcing。
+  key_numbers:
+  - 底座 Wan2.2-5B
+  - 分钟级生成时优势进一步扩大，且超过自身的多步教师（摘要未给逐项数值）
+  - 对比基线为严格配对的 DMD，教师分别为双向与因果两类
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.38678
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation；无项目页与 comments；摘要只给相对结论。'
+  tags:
+  - 因果教师
+  - DMD
+  - 噪声历史
+  explain: 这条解的是我四步 LoRA 蒸馏里的一个具体困惑：为什么因果教师理论上更匹配因果学生，实际却给出更弱的学生。它给的答案是采样与打分不该混为一谈——教师不采样，所以在干净但已漂移的上下文下打分等于把学生的错当条件；改在重噪声历史下打分，误差被噪声掩住。这个改动只动蒸馏目标，不动架构，对我来说成本很低，可以和现有四步配方叠加试。要小心的是它只在 Wan2.2-5B 上验，且不给逐项数字，迁移到 H3 33B 上是否同样成立还得自己测。
+  detail:
+    position: 少步自回归视频世界模型多用双向教师做 DMD，与因果学生架构不匹配；换成因果教师又给出更弱的学生，通常归因于教师采样误差累积。
+    io: 输入是学生 rollout 与重噪声历史上下文；输出是蒸馏后的少步因果学生；中间产物是教师在各上下文条件下的打分。
+    steps:
+    - 指出 DMD 中因果教师从不自己出视频，只给 rollout 打分。
+    - 论证在干净但漂移的上下文下打分才让误差传播。
+    - 改在重噪声历史上下文下打分，让 rollout 误差被掩住。
+    - 在 Wan2.2-5B 上蒸出少步学生并与严格配对基线比。
+    formulas: []
+    train: 需训：DMD 风格蒸馏。
+    diff: 与 causal-forcing 都修因果蒸馏，那条修教师与学生的因果结构一致性，这条只改教师的打分上下文；与 history-forcing 都动历史，那条把历史块单步回传。
+    limits: 只在 Wan2.2-5B 一个底座；摘要无逐项数字；分钟级结论为相对比较。
+    has_abstract: true
+  concepts:
+  - 少步蒸馏
+  - 教师强制
+  - 自回放训练
+  - 分块因果缓存
+- id: alignspan
+  title: AlignSpan
+  arxiv: '2611.38065'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 位置时间寻址
+  branch: ''
+  parent: lrq-cache
+  link_strength: 与 lrq-cache 都是跨去噪步复用缓存，那条做低秩加量化，这条按双路采样的融合权重分配重用阈值并给每次缓存命中定价。
+  training: 免训
+  status: 速读
+  one_liner: 双路采样按融合权重分配缓存
+  mechanism: 免训长视频靠双路采样：局部路去噪重叠时间窗、全局路去噪时间膨胀片段，再融合，21 秒视频每步要 11 到 14 次主干评估。AlignSpan 观察到各次评估误差对输出的影响不等（融合权重缩放每路误差，采样后期全局贡献趋零，且只有不重叠的局部窗覆盖序列），于是给每路一个与融合权重成反比的重用阈值，缝修窗在 latent 缝检查下复用，每次缓存命中用在线校准的误差模型定价。
+  key_numbers:
+  - 40 条 21 到 23 秒 VBench-Long 提示上：MiniMax-H3 2.27×、HunyuanVideo 2.58×、Wan2.1-1.3B 2.13×
+  - 三个底座上都比按单元计的 EasyCache 更快，且更接近未加速输出（+0.5 到 +2.8 dB PSNR）
+  - HunyuanVideo 单样本从 2.9 小时降到 1.1 小时
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.38065
+  note: 雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Anisotropic Feature Caching for Training-Free Long Video Generation；方法名 AlignSpan，节点名按方法名取；无项目页；PSNR 增益是相对未加速输出，不是相对真值。
+  tags:
+  - 双路采样
+  - 缓存定价
+  - 免训加速
+  explain: 这条直接对上我在 4090 上的算力窘境，而且它在 MiniMax-H3 上验过 2.27×，和我复现的底座同一个。真正值得抄的不是倍数，而是「每次主干评估的误差权重不等」这个观察：融合权重缩放该路误差、后期全局路贡献趋零，所以缓存预算该按路分配而不是按评估次数平均分。我做 training-free 外推时如果也用双路或多种子路径融合，这条直接给出预算分配定律。它只加速不加长程能力，PSNR 也是相对未加速输出，不要误读成质量提升。
+  detail:
+    position: 免训长视频用双路采样扩长：局部路去噪重叠窗、全局路去噪膨胀片段再融合，代价是每步十余次主干评估、数小时 GPU。
+    io: 输入是短片段扩散 Transformer 与提示；输出是长视频；中间产物是每路重用阈值、缝修窗与在线校准的误差模型。
+    steps:
+    - 指出各次评估误差对输出影响不等，融合权重缩放每路误差。
+    - 给每路一个与融合权重成反比的重用阈值。
+    - 缝修窗在 latent 缝检查下复用。
+    - 每次缓存命中用在线校准误差模型定价。
+    - 在三个底座上按 VBench-Long 提示测速与保真。
+    formulas: []
+    train: 免训：只调缓存调度。
+    diff: 与 lrq-cache 都跨去噪步复用，那条低秩加量化，这条按融合权重分阈值；与 deep-forcing 都免训省算力，那条压 KV 预算做长上下文。
+    limits: 只加速不加长程能力；面向短片段底座的双路采样；增益相对未加速输出。
+    has_abstract: true
+  concepts:
+  - 训练无关
+  - KV压缩或淘汰
+  - 长上下文扩展
+  - 滑窗注意力
+- id: streamlog
+  title: StreamLoG
+  arxiv: '2611.38573'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 外部检索库
+  parent: choose-what-returns
+  link_strength: 与 choose-what-returns 都把「存什么」与「取什么」拆开，那条按物体存 KV 再用可读记录选返回谁，这条按帧存低秩残差并用表示变化当回看门。
+  training: 免训
+  status: 速读
+  one_liner: 存与取分开：低秩残差每帧可取回
+  mechanism: 把「留什么」与「何时读」解耦：每帧存成相对共享统计量的紧凑低秩残差，保证每帧都可取回；只在近帧几乎不改变模型对问题的表示时才回看历史，从而限制历史对当前态答案的干扰。配 State-Contrastive Evaluation，同一时刻成对问过去态与当前态。
+  key_numbers:
+  - SCE 协议下同刻成对全对率 22.0%，最强对比方法 15.2%
+  - 在既有基准上很强的近帧基线只有 4.8%，低于纯文本模型
+  - 三个既有基准上仍有对比（摘要只给前两项数值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.38573
+  - https://aim-skku.github.io/StreamLoG
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Revisiting Compact Streaming Video Memory: Preserving Both Past and Present；节点名用方法名 StreamLoG；项目页为 JS 渲染无直链 mp4；理解侧工作，非生成。'
+  tags:
+  - 存取解耦
+  - 低秩残差
+  - 过去当前对照
+  explain: 这条给了一个我一直在缺的判据：什么时候该回看历史。它用的信号是「近帧是否已经改变了模型对问题的表示」——如果近帧几乎不改变表示，说明当前证据不够，才回看。这比我按块号或距离阈值取要细一档。另一个直接可搬的是 SCE 协议：同一时刻同时问过去态与当前态，逼记忆两头都保住。它的结论很有杀伤力：在有界记忆与检索式两条路上，前者丢过去、后者干扰现在，而既有基准上很强的近帧基线在 SCE 上只有 4.8%，比纯文本还差——这说明我们平时报的分数可能完全没测到这件事。
+  detail:
+    position: 流式理解里问题可能问当前场景也可能问早先时刻，有界记忆丢掉过去、检索式方法让过去干扰当前，既有基准又把两类问题分开测。
+    io: 输入是视频流与问题；输出是过去态与当前态两类答案；中间产物是每帧低秩残差、共享统计量与回看门。
+    steps:
+    - 提出 State-Contrastive Evaluation，同刻成对问过去态与当前态。
+    - 每帧存成相对共享统计量的紧凑低秩残差，保证可取回。
+    - 只在近帧几乎不改变问题表示时才回看历史。
+    - 免训挂到现成模型上评测。
+    formulas: []
+    train: 免训：不改底座，只加记忆与门。
+    diff: 与 choose-what-returns 都拆存与取，那条按物体存 KV 并按可读记录选，这条按帧存残差并按表示变化开门；与 fadem 都做距离相关取舍，那条按距离合并压缩。
+    limits: 理解侧不是生成侧；SCE 为自建协议；22.0% 的绝对值仍偏低。
+    has_abstract: true
+  concepts:
+  - 检索增强
+  - 训练无关
+  - 记忆写入淘汰
+  - 多尺度表示
+- id: resque
+  title: ReSQue
+  arxiv: '2611.41446'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: layerrecall
+  link_strength: 与 layerrecall 都用判据决定留哪些键，那条判层，这条判 token 且判据来自学出来的可复用代理查询。
+  training: 需训
+  status: 速读
+  one_liner: 学一组代理查询，替未来问题打分
+  mechanism: 把「未来问题未知时怎么压 KV」转成学代理查询：定义 oracle 注意力为对未来可能问题的注意力平均，因不可得，就用每个校准视频上问题注意力的平均当目标，直接优化头级查询向量去匹配该分布；学好的查询跨视频、跨压缩轮复用，只给缓存键打分，不再额外跑模型或打分网络。
+  key_numbers:
+  - 三个 MLLM 底座、四个视频 QA 基准，27 个长视频设置里 25 个最优或并列最优
+  - 学好的查询跨视频跨压缩轮复用，打分无额外前向（摘要未给延迟数值）
+  self_measured: []
+  media:
+  - https://resque-streaming-kv.github.io/demo.mp4
+  links:
+  - https://arxiv.org/abs/2611.41446
+  - https://resque-streaming-kv.github.io/
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression；演示取项目页 demo.mp4，已验 200 与 video/mp4；理解侧工作。'
+  tags:
+  - 代理查询
+  - KV压缩
+  - 免额外前向
+  explain: 它把我一直含混的一点说清楚了：淘汰该按「未来问题会看什么」来定，而未来问题不可知，所以只能学一个代表查询去逼近未来注意力的期望。这个目标函数写得很干净——oracle 是对问题分布的注意力平均，目标是让代理查询的注意力分布去匹配它。工程上更值钱的是「查询学一次、跨视频跨轮复用」，等于把打分成本一次性摊销掉，不像多数方法每次压缩都要再跑一遍打分器。它只在理解侧验，但「用学出来的查询给历史打分」这个机制可以直接搬到生成侧的 KV 淘汰上。
+  detail:
+    position: 流式视频理解要在未来问题未知时就压 KV，压早了会丢后面要用的信息。
+    io: 输入是校准视频与问题注意力；输出是可复用查询向量与压缩后的缓存；中间产物是 oracle 注意力与头级查询。
+    steps:
+    - 把 oracle 注意力定义为对未来可能问题的注意力平均。
+    - 用校准视频上的问题注意力平均构造目标分布。
+    - 直接优化头级查询向量匹配该分布。
+    - 学好的查询跨视频与压缩轮复用，只给缓存键打分。
+    formulas: []
+    train: 需训：只训查询向量，不动底座。
+    diff: 与 layerrecall 都用判据选留哪些键，那条判层，这条判 token；与 scoutcache 都做预算分配，那条按自回归风险。
+    limits: 只验理解侧四个视频 QA 基准；依赖校准集分布；延迟收益未给绝对值。
+    has_abstract: true
+  concepts:
+  - KV压缩或淘汰
+  - 学习路由
+  - 检索增强
+  - 长上下文扩展
+- id: pmm
+  title: Programmatic Multimodal Memory
+  arxiv: '2611.41408'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 外部检索库
+  parent: context-compaction
+  link_strength: 与 context-compaction 都把检索搬到 harness 层，那条压文本上下文，这条把代码当读操作符并保留原始帧可回溯。
+  training: 需训
+  status: 速读
+  one_liner: 写入不定取舍，读取时用代码翻
+  mechanism: 把「什么重要」的决定从写入时推到读取时：写入只建多尺度时间戳字幕与转写的记忆、不做 consolidation，并与原视频对齐；读取由一个 Root 模型在持久 Python REPL 里用代码多轮查记忆，程序可跨天过滤记录、批量查冻结子模型、按需查原始帧。
+  key_numbers:
+  - PMM-9B 比其零样本版本高 12.1 点
+  - Root 以 Qwen3.5-9B 为底座，用证据落地的 SFT 加结果奖励 RL 训成
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.41408
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Programmatic Multimodal Memory: Learning to Read Long Videos with Code；无项目页；摘要只给相对增益，绝对分数与读取成本待读正文。'
+  tags:
+  - 读时决策
+  - 代码当操作符
+  - REPL
+  explain: 这条和我「代码管状态」的想法同向，但位置相反：我是用代码写状态，它是用代码读记忆。它的核心论点是写入时做 consolidation 一定会丢掉后来的问题需要的细节，所以只建时间戳字幕与转写、保持与原视频对齐，把取舍推迟到读时。这个论点我认，因为我的代理一旦在写入时合并过头，后面就再也取不回来。工程上它把代码当读操作符：过滤记录、批量查冻结子模型、按需取帧都在 REPL 里完成，这让「取什么」变成可审计的一段程序而不是一次向量检索。代价是读取轮数多、依赖子模型质量。
+  detail:
+    position: 回答小时级甚至天级视频的问题，要在远超上下文长度的录像里找几秒证据；写入时就压缩的记忆系统会丢掉后来问题要的细节。
+    io: 输入是长录像与多轮问题；输出是答案；中间产物是多尺度时间戳字幕与转写记忆、持久 REPL 与按需取的原始帧。
+    steps:
+    - 写入只建多尺度时间戳字幕与转写，不做 consolidation，并与原视频对齐。
+    - 单轮检索漏证据，改由 Root 在持久 Python REPL 里多轮读记忆。
+    - 程序跨天过滤记录、批量查冻结子模型、按需查原始帧。
+    - 用证据落地 SFT 加结果奖励 RL 把 Qwen3.5-9B 训成 Root。
+    formulas: []
+    train: 需训：SFT + RL 训 Root，子模型冻结。
+    diff: 与 context-compaction 都把检索搬到 harness 层，那条压文本上下文，这条把代码当读操作符并保留原帧；与 eidetic-code-wm 都用代码，那条代码写可执行场景。
+    limits: 只给相对增益；依赖冻结子模型质量；读取成本随轮数增长。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 检索增强
+  - 长上下文扩展
+- id: streaming-visual-memory
+  title: Streaming Visual Memory
+  arxiv: '2611.40433'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 参数化记忆
+  branch: 递归状态
+  parent: lowbit-gdn-state
+  link_strength: 与 lowbit-gdn-state 都用门控 delta 递推状态，那条管位宽与出窗合并，这条把状态当视频条件的记忆 token，主干不改。
+  training: 需训
+  status: 速读
+  one_liner: 定长视觉记忆写进门控delta状态
+  mechanism: 给生成式世界-动作模型配一份压缩视觉记忆与流式维护流程：采样的多视角观测逐 patch 写进定长记忆状态（门控 delta 规则），当前观测只从严格过去的状态取特征，读出以记忆 token 形式与首帧 token 一起进视频侧条件，主干不改；跨动作请求只增量写新采样帧，单请求内一次读出在所有去噪迭代复用。
+  key_numbers:
+  - 六个记忆依赖的 RoboDojo 任务、30K 更新检查点：流式历史成功率 21.3%
+  - 同条件对比：无历史 7.7%、窗口历史 18.3%、全历史 16.7%
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.40433
+  note: 雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Streaming Visual Memory for Generative World-Action Models；无项目页；机器人操作域，摘要未给视频侧指标。
+  tags:
+  - 门控递推
+  - 定长状态
+  - 记忆令牌
+  explain: 这条最有用的地方不是方法而是那张对照表：无历史 7.7%、窗口 18.3%、全历史 16.7%、定长流式 21.3%。全历史反而不如窗口，说明把过去全塞进条件不是越多越好，噪声会压过信息；这跟我用六块窗口时的直觉一致，但它把三种策略放在同一任务同一预算下量了。方法上门控 delta 递推把历史压进定长状态，读出只做一次、所有去噪迭代复用，这个摊销方式对我的算力约束很友好。注意它是动作侧任务，成功率的绝对值低，不能直接类比视频质量。
+  detail:
+    position: 生成式世界-动作模型要联合去噪未来视频与动作，但操作常依赖已看不见的视觉证据；显式把过去帧当条件会让每次去噪迭代都处理更多上下文。
+    io: 输入是多视角采样观测与动作请求；输出是去噪的视频与动作；中间产物是定长记忆状态与作为视频条件的记忆 token。
+    steps:
+    - 采样的多视角观测逐 patch 写进定长记忆状态，用门控 delta 规则。
+    - 当前观测只从严格过去的状态取特征。
+    - 读出以记忆 token 与首帧 token 一起进视频侧条件，主干不改。
+    - 跨请求只增量写新帧；单请求内一次读出在所有去噪迭代复用。
+    - 与无历史、窗口历史、全历史三种基线在六个记忆依赖任务上比。
+    formulas: []
+    train: 需训：以 EWAM 为底座训 30K 更新。
+    diff: 与 lowbit-gdn-state 都递推门控状态，那条管位宽，这条把状态当条件；与 slotmemory 都做对象级记忆，那条按槽位存 KV。
+    limits: 机器人操作域；六个自选任务；成功率绝对值仍低。
+    has_abstract: true
+  concepts:
+  - 递归状态
+  - 记忆写入淘汰
+  - 动作条件控制
+  - 多尺度表示
+- id: persistence-floors
+  title: Persistence Floors
+  arxiv: '2611.39709'
+  date: '2026-11-01'
+  precision: month
+  venue: ''
+  lane: 评测基准
+  branch: ''
+  parent: roundtrip-check
+  link_strength: 与 roundtrip-check 都给评测加平凡对照，那条把动作从预测状态读回来判计划，这条把抄上一帧当必须报的地板。
+  training: 不适用
+  status: 速读
+  one_liner: 抄上一帧就能过线，分数得先减它
+  mechanism: 逐个已发布世界模型用其自家代码与验证划分，在同一遍里同时算预测分与「把最近一帧抄到未来」的地板分，检查地板本身在多少格已经跨过绝对阈值，以及同一检查点换读出方式对地板的影响。
+  key_numbers:
+  - 四个模型：DINO-WM、其独立重训、JEPA-WM、LeWM
+  - 38 个（模型、环境、读出）格里 28 格靠抄帧即可过 0.5 绝对阈值
+  - 同一检查点内换三种读出，地板可移动 0.55 到 1.37
+  - 同编码器族三个独立训练模型的地板相差有限（摘要未给具体值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2611.39709
+  note: '雷达自动入库 2026-12-02，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Persistence Floors: What Copying the Last Frame Already Scores in World-Model Evaluation；comments 记 4 页版本被 NeurIPS 2026 Workshop on Robot Learning with World Models 接收（非 archival）；代码与逐窗分数在附录文件。'
+  tags:
+  - 平凡基线
+  - 地板分
+  - 读出敏感
+  explain: 这条对我是自查工具：我报的任何长程一致性数字，都该先减掉「抄最近一帧」的分数。它的结论比预想的更狠——38 个格里 28 格靠抄帧就过 0.5，等于说这些格子的绝对分几乎没有信息量；而且同一检查点只换读出方式，地板能平移 0.55 到 1.37，比多数方法的增益还大。这提醒我两件事：一是报数必须配对地板，二是换读出或换头时的比较要先固定读出。它只覆盖 JEPA 系 latent 读出，不含像素生成模型，所以对我的 FVD/PSNR 那套不能直接套用，但方法论一样。
+  detail:
+    position: 世界模型常用预测与未来的接近度来评（latent 误差、方差解释、LPIPS/SSIM），但每个数字都有个几乎不报的平凡参照：把最近一帧抄到未来。
+    io: 输入是已发布模型的代码与验证划分；输出是逐格地板分与模型分；中间产物是同一遍里算出的预测与抄帧地板。
+    steps:
+    - 在 DINO-WM、其独立重训、JEPA-WM 与 LeWM 上各用自家代码与验证划分。
+    - 同一遍里同时算预测分与抄帧地板。
+    - 统计地板在多少格已跨过绝对 0.5 阈值。
+    - 检验同一检查点换读出对地板的影响，以及同编码器族的地板一致性。
+    formulas: []
+    train: 不适用（评测工作）。
+    diff: 与 roundtrip-check 都加平凡对照，那条判计划是否可逆，这条报抄帧地板；与 mist 都拆失败来源，那条分「没执行」与「忘了」。
+    limits: 四个模型且多为 JEPA 系 latent 读出；不含像素生成模型；4 页版本只是 workshop，非 archival。
+    has_abstract: true
+  concepts:
+  - 记忆评测基准
+  - 物理因果评测
+  - 长上下文扩展
