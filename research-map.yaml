@@ -21702,3 +21702,236 @@ nodes:
   - 记忆评测基准
   - 显式3D缓存
   - 长上下文扩展
+- id: beyond-pixels
+  title: Beyond Pixels
+  arxiv: '2612.07837'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 代码定状态
+  parent: gamewm
+  link_strength: 与 gamewm 都把真值状态留在引擎一侧，那条让模型只画画面，这条把状态做成第二条扩散流让模型自己预测状态，因此能只拿 10% 配对片段训练。
+  training: 需训
+  status: 速读
+  one_liner: 状态与画帧分两路加噪，未配对也能训
+  mechanism: 把显式状态做成与视频并列的第二条扩散流，状态与帧各自加噪再联合建模，只有部分片段带状态时也能训练；还把状态空间的结构当先验，用大模型生成的状态序列补策略偏差与未见过动作，联合建模状态顺带给出整体世界状态的不确定性。
+  key_numbers:
+  - 只有 10% 片段带配对状态、其余只有视频时，gFID 与全配对模型相差 0.4 以内，状态误差相同
+  - 主要结论在 Rocket Science 与 ViZDoom 两个游戏上复现
+  - 为 Rocket Science 另建了一套状态度量，用来测游戏内物理理解
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.07837
+  - https://kyutai.org/beyondpixels/
+  note: '雷达自动入库 2026-12-08，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Beyond Pixels: Grounding Video World Models with State-Centric Information；comments 只有项目页，项目页可打开但无演示直链，media 留空。'
+  tags:
+  - 状态双流
+  - 未配对训练
+  - 状态度量
+  explain: 我这边的状态本来就来自代码，问题一直是视频模型认不认这套状态。它把状态单独当一条扩散流，等于承认状态与像素是两种量，不必挤进同一个 VAE 潜空间。只有 10% 配对就够这一点很实用，我的代码状态与渲染画面本来就不逐帧对齐。真正想借的是它说联合建模状态能给出整体状态的不确定性，这可以直接当我判代理是否自洽的量。
+  detail:
+    diff: 与 gamewm 都把状态当外部权威量，区别在这条让模型自己预测状态而不只画画面；与 solarrenderer 同属结构条件渲染，那条靠控制 LoRA 与分块因果缓存做少步，这条改的是训练配方与数据配对方式。
+    formulas: []
+    has_abstract: true
+    io: 输入是动作流与部分带状态的视频片段；输出是未来帧与未来状态；中间产物是两条分别加噪的扩散流与一个整体状态的不确定性估计。
+    limits: 只在两个游戏环境验证；状态度量自建；摘要没给绝对 FID，只给与全配对模型的差；未报长程回访与记忆指标。
+    position: 视频世界模型多半直接继承文生视频的 VAE 潜空间，潜变量不好解释也不好控；有真值状态的场景反而把状态搁在一边不用。
+    steps:
+    - 把状态与帧拆成两条扩散流，各自加噪。
+    - 联合训练，缺状态时只用视频流，于是未配对片段也能用上。
+    - 用状态空间的结构注入大模型先验，补策略偏差与引入未见动作。
+    - 在 Rocket Science 建状态度量，并在 ViZDoom 上复核主要结论。
+    train: 需训：两条扩散流联合训练，缺配对时退化为只训视频流。
+  concepts:
+  - 结构条件渲染
+  - 代码定状态
+  - 动作条件控制
+- id: drillmem
+  title: DrillMem
+  arxiv: '2612.06747'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: later-retrieval
+  link_strength: 与 later-retrieval 都把地址从时间戳换成决策当下的信息需求，那条按状态加候选动作定址，这条按尚未解决的信息需求逐层下钻并带预算。
+  training: 需训
+  status: 速读
+  one_liner: 先看摘要层，证据不够才往下钻
+  mechanism: 把交互历史按事件对齐成三层，事件摘要、物体与动作记录加关键帧、整段事件视频；工作记忆里记尚未解决的信息需求，一个轻量检索器据此定位事件并逐层取更细证据，判为够用或预算耗尽就停，最后把一包紧凑证据一次交给规划器。
+  key_numbers:
+  - RoboMemArena 五种子评测，任务成功率比全上下文与直接检索基线高 5.4 到 11.6 个百分点
+  - 规划延迟分别降 41.2% 到 59.6% 与 21.7% 到 64.5%
+  - 记忆分三层：事件摘要、物体与动作记录加关键帧、整段事件视频
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.06747
+  note: '雷达自动入库 2026-12-08，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 DrillMem: Progressive Retrieval over Hierarchical Memory for Long-Horizon Robotic Manipulation；comments 为空、无项目页，仅保留 arXiv 链接；检索器是否需训练摘要未写清。'
+  tags:
+  - 事件层级
+  - 按需下钻
+  - 预算停止
+  explain: 我三问里最弱的一环是何时取，现有节点大多在取哪里上做文章。它把取多细做成显式预算：先看摘要层，判不够再下钻，够用就停。这补上了我一直没有的维度，取错不一定是地址错，也可能是取粗了或者取多了。可搬的是未解决信息需求这个触发量，我手上正好有代码状态里未确定的字段可以当它。
+  detail:
+    diff: 与 later-retrieval 都把地址定在决策上下文而不是时间戳，那条一次性选出候选动作对应的记忆，这条按信息需求逐层加深；与 choose-what-returns 都让模型选记忆，那条取的是物体外观 KV，这条取的是多粒度证据。
+    formulas: []
+    has_abstract: true
+    io: 输入是交互历史与当前决策需求；输出是一包按需取出的紧凑证据与最终动作；中间产物是三层事件层级与工作记忆里的未解决需求。
+    limits: 机器臂操作场景，不含视频生成；检索器训练方式与预算取值摘要未写；收益以相对百分点报告，未给绝对成功率。
+    position: 长程操作要靠已经看不见的过去事件，但不同决策需要的证据粒度不同；现有做法不是压缩历史就是预先挑关键帧，细节丢了补不回来。
+    steps:
+    - 把交互历史按事件对齐成摘要、记录加关键帧、整段视频三层。
+    - 在工作记忆里维护尚未解决的信息需求。
+    - 轻量检索器先定位相关事件，再按需逐层取更细证据。
+    - 证据够用或预算耗尽即停，把证据包交给规划器一次决策。
+    - 在 RoboMemArena 上五种子评任务成功率与延迟。
+    train: 需训：轻量检索器需要训练，规划器与动作策略保持冻结。
+  concepts:
+  - 检索增强
+  - 学习路由
+  - 多尺度表示
+- id: remind
+  title: ReMind
+  arxiv: '2612.07124'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: choose-what-returns
+  link_strength: 与 choose-what-returns 都先决定返回谁再喂给模型，那条在物体区域上存 KV 由语言模型选记录，这条多一道前置否决：先判当前问题要不要历史。
+  training: 免训
+  status: 速读
+  one_liner: 先判要不要历史，再选哪几帧
+  mechanism: 先判断当前查询能否只用近期观测回答，能就直接答；不能才从多模态情景记忆里取候选，再按与查询的相关性挑历史帧，连同事件说明与完整近期观测拼成一份精简工作记忆交给冻结的视觉语言模型。
+  key_numbers:
+  - OVO-Bench 上用 Qwen3-VL-8B，ReMind-J 比生成式 ReMind 快约 4 倍，精度相当
+  - 微调版 ReMind-JS 总体准确率 78.50%，平均回答延迟低于基线
+  - 在 OVO-Bench 与 StreamingBench 上跨三个视觉语言模型主干验证
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.07124
+  note: '雷达自动入库 2026-12-08，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 ReMind: Selective Memory Access for Streaming Video Understanding；comments 为空、无项目页；基础版冻结模型属免训，ReMind-JS 为微调变体。'
+  tags:
+  - 先判需不需要
+  - 帧级挑选
+  - 冻结VLM
+  explain: 它把两种干扰分开写：不需要历史时硬塞历史会拖慢实时感知，需要历史时取回一堆无关帧会盖住证据。这两类我在回访里都见过，一类是多余的旧帧把当前画面带歪，一类是取回的帧不对。可借的是先判需不需要、再判取哪几帧这个两级门控，我现在的检索是只要触发就取，没有前置否决。
+  detail:
+    diff: 与 choose-what-returns 都在模型侧选记忆，那条按物体存 KV 并用可读记录选，这条在理解侧用帧级选择且多一道是否需要历史的前置判断。
+    formulas: []
+    has_abstract: true
+    io: 输入是连续视频流与查询；输出是回答；中间产物是一份由事件说明、选中历史帧与完整近期观测拼成的工作记忆。
+    limits: 视频理解侧，不产出画面；走的是视觉语言模型加检索，与生成器的 KV 记忆不同构；摘要只给总体准确率，未给分区指标。
+    position: 流式视频理解要同时答当前场景与过去事件，主流做法只是把历史留得更多，却不管历史是否该进上下文。
+    steps:
+    - 先判当前查询能否只用近期观测回答。
+    - 能答就直接答，不进历史。
+    - 不能答时从多模态情景记忆取候选帧。
+    - 按查询相关性挑帧，与事件说明、近期观测组装成紧凑工作记忆。
+    - 在 OVO-Bench 与 StreamingBench 上跨主干评测。
+    train: 免训：基础版用单个冻结视觉语言模型跑完全部环节；ReMind-JS 为微调变体。
+  concepts:
+  - 学习路由
+  - 检索增强
+  - 长上下文扩展
+- id: spatialmem
+  title: SpatialMem
+  arxiv: '2612.07511'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: layoutrecall
+  link_strength: 与 layoutrecall 都把物体级三维结构当查询地址，那条把外观存在三维框面上按射线取回，这条先用跨视证据纠正物体身份再入库。
+  training: 需训
+  status: 速读
+  one_liner: 跨视证据先把物体身份理清再存
+  mechanism: 单目重建常把相邻物体融成一个候选、或把一个物体拆成几块，它用跨视视觉证据消解这两类身份错，把物体与其几何支撑整理成可复用的三维记忆，再接一个可训练的读出层把物体属性与外观汇入冻结的视觉语言模型。
+  key_numbers:
+  - 每段视频最多抽 300 帧 RGB，ReVSI 七任务平均 65.3%
+  - 固定查询程序下，完整纠正流程把计数任务的 MRA 抬高 20.9 个百分点
+  - 读出层让 Qwen3-VL-8B 在 SQA3D 与 ScanQA 的 exact match 分别提升 5.4 与 2.3 个百分点
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.07511
+  note: '雷达自动入库 2026-12-08，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 SpatialMem: Object-Level 3D Memory Boosts Spatial Understanding from Monocular Videos；comments 只写含补充材料，无项目页。'
+  tags:
+  - 跨视身份纠正
+  - 物体级3D
+  - 冻结VLM
+  explain: 物体身份在跨视角时最容易坏：两个挨着的物体被融成一个，一个物体被拆成几块。我的代码状态里物体是按 id 记账的，一旦 id 在重建里合并或分叉，后面所有取址都错。它先纠正身份再入记忆，这个顺序值得抄。计数任务抬高 20.9 点说明身份错比几何精度更伤任务，也说明我该先量身份而非先调几何。
+  detail:
+    diff: 与 layoutrecall 都把物体级三维结构当地址，那条重点在按射线取回框面外观，这条重点在入库前的身份纠正；与 gems 都维护持久三维记忆，那条按变化区域增量更新，这条按跨视证据改身份。
+    formulas: []
+    has_abstract: true
+    io: 输入是单目视频采样的 RGB 帧；输出是可复用的物体级三维记忆与空间问答答案；中间产物是纠正后的物体实例与几何支撑。
+    limits: 单目输入，抽帧上限 300；评的是空间问答与计数，不含生成画面；身份纠正依赖跨视重叠，视野不重叠时不一定成立。
+    position: 单目重建出来的物体候选常有身份错，相邻物体被融成一个或单个物体被拆成几个，后续空间问答都建在这堆错记忆上。
+    steps:
+    - 从单目视频抽帧并跑候选重建。
+    - 用跨视视觉证据分开粘连的物体、合并碎裂的实例。
+    - 把物体与其几何支撑整理成可复用三维记忆。
+    - 可训练读出层把物体属性与外观池化后送入冻结视觉语言模型。
+    - 在 ReVSI 七任务与 SQA3D、ScanQA 上评。
+    train: 需训：读出层可训练，视觉语言模型冻结。
+  concepts:
+  - 显式3D缓存
+  - 位姿对齐检索
+  - 几何对应编码
+- id: dejavenu
+  title: DejaVenu
+  arxiv: '2612.06469'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 外部检索库
+  parent: glancenav
+  link_strength: 与 glancenav 都只用 RGB 建可增量更新的导航记忆，那条按状态改变量决定写哪一帧，这条把经历汇总成地点单元图并支持局部更新与遗忘。
+  training: 免训
+  status: 速读
+  one_liner: 不建度量地图，用地点单元记空间
+  mechanism: 放弃用稠密三维几何当空间记忆，把视觉经历增量汇总成一组语义地点单元，每个单元用紧凑的视觉语义表示编码地点与相关物体，单元之间成图，支持局部召回、更新与遗忘，不必全局重图。
+  key_numbers:
+  - 自建 DejaZoo 含 12 个场景，反复走并脚本化增删挪物体
+  - 变化感知的物体状态估计比 11 种几何与拓扑记忆高 14.3 F1
+  - RGB-only 方法中检索准确率最高，GOAT-Bench 上与用真值深度位姿建的记忆相当
+  - 在两个真实机器人上提升三个导航策略
+  self_measured: []
+  media:
+  - https://ai4ce.github.io/DejaVenu/assets/video/dejavenu-demo.mp4
+  links:
+  - https://arxiv.org/abs/2612.06469
+  - https://ai4ce.github.io/DejaVenu/
+  note: '雷达自动入库 2026-12-08，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 DejaVenu: Metric-Free Dynamic Spatial Memory for Mobile Robots in Changing Environments；项目页演示直链本轮实测 200、video/mp4。'
+  tags:
+  - 地点单元
+  - 图结构记忆
+  - 局部更新
+  explain: 我一直默认空间记忆要精确几何，它直接把这个前提撤掉：地点单元加图结构，只用 RGB，还能局部更新与遗忘。对我有价值的是遗忘被当成正规操作，而不是容量满了才淘汰。要核的是它靠开放词表感知和已经训好的导航策略，换到生成侧没有现成策略可用，这一步能不能省掉还没人答。
+  detail:
+    diff: 与 glancenav 都走 RGB-only 增量记忆，那条按状态改变量挑写入帧，这条按地点单元组织并显式支持遗忘；与 layoutrecall、gems 相比它明确反对以稠密几何为前提。
+    formulas: []
+    has_abstract: true
+    io: 输入是 RGB 观测流；输出是地点单元图与召回结果；中间产物是编码地点与相关物体的视觉语义单元。
+    limits: 机器人导航场景，不产画面；依赖开放词表感知与已训策略；DejaZoo 自建，跨系统可比性未知。
+    position: 机器人长期跑要空间记忆随时间适应环境变化，主流把记忆建在稠密三维几何上，语义更新贵，位姿与深度误差还会累积。
+    steps:
+    - 从 RGB 观测增量抽取视觉语义表示。
+    - 汇总成语义地点单元，编码地点与相关物体。
+    - 单元连成图，支持局部召回、更新与遗忘。
+    - 在 DejaZoo 上评变化感知的物体状态估计。
+    - 在 GOAT-Bench 与两个真实机器人上验导航。
+    train: 免训：记忆本身不训练，用现成开放词表感知、视觉语言理解与已训导航策略。
+  concepts:
+  - 检索增强
+  - 记忆写入淘汰
+  - 长上下文扩展
