@@ -8356,14 +8356,14 @@ papers:
   dejavenu:
     status: accepted
     source: https://openreview.net/forum?id=fQYBrC9mY4
-    evidence: '2026-12-08 核验（入库同日）：arXiv abs 页 comments「15 pages, 12 figures, 6 tables. Project page: this https URL」、journal_ref「空」；OpenReview 全题检索无同题记录。项目页 https://ai4ce.github.io/DejaVenu/ 无录用字样；arXiv comments 仅给页数与项目页。 截至 2026-12-08 未查到正式发表证据（不等于确认未发表）。 2026-12-08 核验：重取 arXiv abs 页（版本信息未取到），comments「15 pages, 12 figures, 6 tables. Project page: this https URL」、journal_ref「空」；OpenReview 本分流未覆盖。截至 2026-12-08 未查到正式发表证据（不等于确认未发表）。 2026-12-08 独立核验：OpenReview 命中 workshop 录用条「DejaView: Metric-Free Dynamic Spatial Memory」，venue「SeMaNa 2026 Workshop Poster」，forum fQYBrC9mY4，作者 juexiao zhang、luca macesanu、hang gao、chen feng 与 arXiv 2612.06469 作者表前两位与末位一致、项目页同属 NYU AI4CE，判为同一工作的 workshop 版本；题名一字母之差（Jaccard 0.85），项目页尚未更新且 arXiv 2611.25925 仍有同名不同文，故置信度记中等，赛道记 workshop，不晋档。'
+    evidence: '2026-12-08 核验（入库同日）：arXiv abs 页 comments「15 pages, 12 figures, 6 tables. Project page: this https URL」、journal_ref「空」；OpenReview 全题检索无同题记录。项目页 https://ai4ce.github.io/DejaVenu/ 无录用字样；arXiv comments 仅给页数与项目页。 截至 2026-12-08 未查到正式发表证据（不等于确认未发表）。 2026-12-08 核验：重取 arXiv abs 页（版本信息未取到），comments「15 pages, 12 figures, 6 tables. Project page: this https URL」、journal_ref「空」；OpenReview 本分流未覆盖。截至 2026-12-08 未查到正式发表证据（不等于确认未发表）。 2026-12-08 独立核验：OpenReview 命中 workshop 录用条「DejaView: Metric-Free Dynamic Spatial Memory」，venue「SeMaNa 2026 Workshop Poster」，forum fQYBrC9mY4，作者 juexiao zhang、luca macesanu、hang gao、chen feng 与 arXiv 2612.06469 作者表前两位与末位一致、项目页同属 NYU AI4CE，判为同一工作的 workshop 版本；题名一字母之差（Jaccard 0.85），项目页尚未更新且 arXiv 2611.25925 仍有同名不同文，故置信度记中等，赛道记 workshop，不晋档。 依既有口径，workshop 录用记为 confirmed_publication，但 track 记 workshop、档位为 0，不按主会晋档。'
     year: 2026
     verification_confidence: medium
     checked_at: '2026-12-08'
     checked_sources:
     - https://arxiv.org/abs/2612.06469
     - https://openreview.net/forum?id=fQYBrC9mY4
-    verification_outcome: no_publication_evidence
+    verification_outcome: confirmed_publication
     name: SeMaNa
     track: workshop
     track_detail: SeMaNa 2026 Workshop（@ IROS 2026）poster，forum fQYBrC9mY4；workshop 不等同主会，档位为 0
