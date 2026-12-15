@@ -22815,3 +22815,1111 @@ nodes:
   - 训练无关
   - 动作条件控制
   - 检索增强
+- id: object-anchor
+  title: Object Anchor
+  arxiv: '2612.14777'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 位置时间寻址
+  branch: 实体挂载
+  parent: echo-infinity
+  link_strength: 与 echo-infinity 都把位置编码改到实体级以跨离场重入绑定外观，那条在潜空间给角色挂动态块号，这条提出 InstRoPE 把实体编号与 6-DoF 相机-锚点变换写进 RoPE 并直接在 MiniMax-H3 与 Wan2.1 上验证。
+  training: 需训
+  status: 速读
+  one_liner: 实例锚点加6-DoF进RoPE，稳住H3外观
+  mechanism: 为场景中每个对象在世界坐标下固定一个空间锚点，扩展 RoPE（InstRoPE）写入实例身份与 6-DoF 相机到锚点变换，使注意力在物体自身参考系下对齐历史与当前观测，同时构建含 5–15 秒短片与 1–2 分钟长片的 HyperScene 实体网格渲染数据集；代价是需实例掩码/6-DoF 锚点及训练。
+  key_numbers:
+  - PROWBench 开源模型里对象一致性与相机跟随 SOTA（摘要未给数值）
+  - HyperScene 含 5–15s 短片与 1–2min 长片（含静态与物理模拟动态对象）
+  - 已验证于 MiniMax-H3 与 Wan2.1-I2V-14B
+  self_measured: []
+  media:
+  - https://genuxtech.com/research/object-anchor/media/film/film_vo4-web.mp4
+  links:
+  - https://arxiv.org/abs/2612.14777
+  - https://genuxtech.com/research/object-anchor/
+  note: 雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Object Anchor:Scaling Instance-Centric Generative Video Rendering；comments 为 Technical report. 22 pages, 11 figures, 7 tables；OpenReview 与 Crossref 无正式发表记录；项目页 200 且含可播 mp4。
+  tags:
+  - 实体锚点
+  - 实例旋转编码
+  - 生成式渲染
+  explain: 这篇直接命中当前主线三个目标：底座是 MiniMax-H3（与 SolarRenderer 同系），改法是局部/实例级 RoPE（InstRoPE），解决的是大运动与场景回访下的对象外观漂移。在 code→proxy→video 里，我的代理层天然知道每个角色的世界坐标与 6-DoF 变换，唯一要核的是 InstRoPE 相对我现有 6 块 causal cache 的开销与训练冻结范围。
+  detail:
+    position: 生成式渲染虽能把粗糙 3D 代理画成逼真视频，但纯几何条件只管“物体画在哪里”，未显式建立跨视角与跨时间的实例对应，导致运动和回访时对象外观漂移。
+    io: 输入粗糙 3D 代理渲染与对象世界坐标锚点/相机轨迹；输出多视角与跨时间外观一致的逼真视频；中间表示是 InstRoPE 实例-相机变换编码。
+    steps:
+    - 在世界坐标系为每个对象建立持久空间锚点。
+    - 通过 InstRoPE 将实例身份与 6-DoF 相机到锚点变换写入旋转位置编码。
+    - 注意力在统一的对象中心参考系中关联同一实例的跨帧/跨视角观测。
+    - 基于 HyperScene 室内长短序列数据微调 MiniMax-H3 与 Wan2.1-I2V-14B。
+    formulas: []
+    train: 需训：在 MiniMax-H3 与 Wan2.1-I2V-14B 上微调训练（摘要未披露具体步数与显存）。
+    diff: 与 echo-infinity 相比显式注入 6-DoF 相机-锚点变换而非仅靠对象块号；与 memrope 相比聚焦实例 6-DoF 参考系而非通用时空检索；与 solarrenderer 相比补齐多实例回访身份绑定。
+    limits: 摘要未给出 PROWBench 具体分项数值；依赖世界坐标锚点与 6-DoF 变换输入，动态大形变角色与遮挡重启边界须正文核。
+    has_abstract: true
+  concepts:
+  - 旋转位置编码
+  - 实体挂载
+  - 结构条件渲染
+- id: proxyeditor
+  title: ProxyEditor
+  arxiv: '2612.10888'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 神经渲染器
+  parent: solarrenderer
+  link_strength: 与 solarrenderer 同走结构代理条件渲染路线（且同样测在 MiniMax-H3 上），那条做通用参考渲染，这条让多模态编程代理用 3D 代码只编译编辑局部的可执行代理视频（成本比全场景重建低 20×）再交由渲染器出图。
+  training: 需训
+  status: 速读
+  one_liner: 代码编译编辑局部3D代理，H3省20倍算力
+  mechanism: 把时间编排、因果交互与像素渲染拆开：多模态代码代理在显式 3D 代码里规划运动轨迹、物理接触与目标几何，经「规划-编译-校验-修补」管线生成仅覆盖编辑局部差量的 3D 代理视频（跳过全场景重建），再由结构条件视频渲染器（ProxyTemp-5K 微调）合成为保留源视频背景的逼真画面。
+  key_numbers:
+  - 编辑局部代理编译成本比全场景重建低 20 倍以上
+  - OmniEdit-Bench 上较 INT8 MiniMax-H3 总体提升 27.2%、时间维提升 93.2%
+  - Zero-shot 推理维 +45.8%、参考维 +25.1%；训练集 ProxyTemp-5K
+  self_measured: []
+  media:
+  - https://yuanhong-zheng.github.io/proxyeditor/assets/cases/te-delay/source.mp4
+  links:
+  - https://arxiv.org/abs/2612.10888
+  - https://yuanhong-zheng.github.io/proxyeditor/
+  - https://github.com/Yuanhong-Zheng/proxyeditor
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies；项目页 200 且含可播 mp4，GitHub 仓库已公开。'
+  tags:
+  - 局部代理
+  - 代码编译
+  - 结构渲染
+  explain: 几乎就是 code→proxy→video 思路在视频编辑上的直接落地产物，而且实测对象正是 INT8 量化后的 MiniMax-H3。最值得借的是「只建模编辑局部差量（edit-local delta）+ 规划-编译-校验-修补闭环」，能把代理构造开销压低 20 倍以上，同时避免全场景重画破坏未动区域。
+  detail:
+    position: 端到端文生像素编辑器把时空规划与像素合成混在一起，一遇多步时序编排、因果物理接触或跨视角参考转移就失控，而全场景 3D 重建成本过高。
+    io: 输入源视频与编辑指令；输出源背景保持、结构与时序准确的编辑视频；中间产物是可执行 3D 程序与编辑局部代理视频。
+    steps:
+    - 多模态编码智能体在 3D 代码中规划时序、运动轨迹、物理接触与目标几何。
+    - 运行「规划-编译-校验-修补」编译器，仅渲染相对于源视频不变外观的局部结构差量代理。
+    - 将局部 3D 代理送入经 ProxyTemp-5K 适配的结构渲染器（INT8 MiniMax-H3），合成最终视频。
+    formulas: []
+    train: 需训：在 ProxyTemp-5K 时序语料上微调视频生成器适配结构渲染；代理编译器免训。
+    diff: 与 solarrenderer 相比专注编辑差量局部代理而非整段从头渲染；与 program2video 相比带校验-修补闭环且仅重建编辑局部（省 20× 成本）。
+    limits: 源视频背景静态/不变假设在剧烈全局运镜下是否成立、以及编码智能体调用延迟未在摘要说明。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 结构条件渲染
+  - 可执行评测
+- id: decode
+  title: DECODE
+  arxiv: '2612.18615'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 训练侧
+  branch: 因果蒸馏
+  parent: self-forcing
+  link_strength: 与 self-forcing 同属自回归视频生成自回放/自蒸馏路线，那条提出用学生自身 rollout 对齐分布，这条指出长程 OPSD 退化的根因是自然运动带来的不可预测高频内容污染回归损失，提出漂移嫁接与低频投影监督。
+  training: 需训
+  status: 速读
+  one_liner: 漂移嫁接配低频监督，解耦运动与自回归漂移
+  mechanism: 在数据与训练两端把「漂移」和「不可预测细节」解耦：数据侧用 Drift Grafting 把学生在线 rollout 与真实视频的差值嫁接到干净历史上，在保留真实内容的同时携带学生自身漂移；训练侧用 Target Projection Supervision 让教师只在低频带监督学生；并加 Content-root Anchor 稳住片头。
+  key_numbers:
+  - VBench-Long 与漂移敏感指标超越既有 OPSD 自蒸馏基线（摘要未给具体数值）
+  self_measured: []
+  media:
+  - https://shawksliang.github.io/DECODE/static/video/coffee-first-last-minute.mp4
+  links:
+  - https://arxiv.org/abs/2612.18615
+  - https://shawksliang.github.io/DECODE/
+  - https://github.com/shawksliang/DECODE
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 DECODE: Decoupling Unpredictable Content from Drift in Self-Distillation for Long Autoregressive Video Generation；项目页 200 且含可播 mp4，GitHub 已公开。'
+  tags:
+  - 漂移嫁接
+  - 低频监督
+  - 片头锚点
+  explain: 长程自回归蒸馏一直有个怪现象：监督窗拉长反而画质掉。这篇给出了清晰的诊断——真实长视频里随运动出现的高频细节本质不可预测，用 OPSD 回归去逼学生对齐，等于把细节随机性当成漂移去罚。把漂移单独嫁接并只监督低频，正好和结构条件渲染只要「大结构与位置别飘」的直觉一致。
+  detail:
+    position: 自回归视频模型的在线策略自蒸馏（OPSD）虽能在长窗口提供更密监督，但长时自然运动伴随大量不可预测内容，直接回归会导致严重退化或收益受限。
+    io: 输入历史帧与学生 rollout；输出抗漂移的蒸馏后长程 AR 视频生成器；中间产物为嫁接漂移序列与低频目标投影。
+    steps:
+    - Drift Grafting：计算学生在线 rollout 与真实视频之差并叠加到干净历史上，分离漂移与真实内容。
+    - Target Projection Supervision：教师仅在低频带监督学生，屏蔽高频随机细节干扰。
+    - 引入 Content-root Anchor 维持序列开端干净，抑制早期误差向后传播。
+    formulas: []
+    train: 需训：基于 OPSD 框架对 AR 视频学生模型进行自蒸馏微调。
+    diff: 与 self-forcing 相比用漂移嫁接+低频投影解决长窗 OPSD 退化；与 context-forcing 相比改损失频带与漂移构造而非只靠长上下文对齐。
+    limits: 摘要未给出 VBench-Long 具体分项数字；高频放任后在纹理细节保真上的代价须正文核。
+    has_abstract: true
+  concepts:
+  - 自回放训练
+  - 少步蒸馏
+  - 全局锚点KV
+- id: world-p3
+  title: World-P³
+  arxiv: '2612.08479'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 框架层
+  branch: 符号状态
+  parent: worldrehearsal
+  link_strength: 与 worldrehearsal 都把规划与状态放在冻结视频模型外实现免训控制，那条聚焦单智能体运动计划与视觉参考，这条针对镜头离开再回访时的多实体目标未达、重影与外观漂移，提出 Plan-Place-Prompt 三阶段免训框架。
+  training: 免训
+  status: 速读
+  one_liner: 先规划路径再3D放置提示，免训保重访实体
+  mechanism: 用显式外部三阶段管线替代离屏监视器的自由发挥：Plan 负责全局实体路径规划，Place 确定回访时刻的 3D 空间摆放与存在状态，Prompt 生成对应局部动作提示，让冻结生成器只做自然局部姿态渲染而不承担全局路径与身份追踪；全流程免训。
+  key_numbers:
+  - 100 场景（800 次回访）较 LiveWorld：Event VQA 最高 +35.8%
+  - Landmark Arrival +39.9%，Identity Consistency +26.8%
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.08479
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 World-P$^3$: Plan, Place, and Prompt for Entity-Consistent World Video Generation；comments 为空，无项目页，media 为空；LiveWorld 为基线模型。'
+  tags:
+  - 显式规划
+  - 重访放置
+  - 免训提示
+  explain: 非常对准我推进的多角色离场重入问题。之前很多「离屏监视器」路线靠隐式持续模拟，相机转回来时角色常没走到目标位、出现分身或换脸。这篇把问题切得极干净：生成器局部动作画得很好，但不能让它自己管全局路径和身份台账——路径和 3D 位置由外层 Plan/Place 算好，渲染器只领局部 Prompt 照画，而且完全免训。
+  detail:
+    position: 世界模型在相机移开再回访时常出现实体未到达目标位置、物体复制与外观漂移，主因是离屏监视器把全局路径规划与身份追踪全交给无约束生成模型。
+    io: 输入场景初始状态、多实体交互意图与相机轨迹；输出回访位置与外观一致的长程世界视频；中间表示是显式轨迹规划、3D 放置状态与动态提示。
+    steps:
+    - Plan：显式规划离场期间实体全局运动路径，替代隐式自由生成。
+    - Place：在相机回访帧精确计算并放置实体的 3D 位置与可见状态。
+    - Prompt：生成受约束的提示词驱动视频模型渲染自然局部动作与姿态。
+    formulas: []
+    train: 免训：推理期三阶段外挂控制框架。
+    diff: 与 worldrehearsal 相比专攻多实体离场-重访的复制/漂移故障；与 twin-in-the-loop 相比完全免训且通过 Plan-Place-Prompt 三步直接对接。
+    limits: 摘要未公开三模块具体的 3D 放置表征（掩码/深度/框）及 LiveWorld 外的其他底座泛化。
+    has_abstract: true
+  concepts:
+  - 训练无关
+  - 实体挂载
+  - 动作条件控制
+- id: worldmemory
+  title: WorldMemory
+  arxiv: '2612.18403'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 参数化记忆
+  branch: 递归状态
+  parent: armem
+  link_strength: 与 armem 都让记忆与世界生成在同一套演化机制下接受历史读出监督，那条以潜变量形式与视频联合去噪，这条让单个 World DiT 用固定数量递归记忆 token 同时做未来预测与历史片段重建，推理开销不随轨迹变长。
+  training: 需训
+  status: 速读
+  one_liner: 固定记忆token既预测未来又重建过去防遗忘
+  mechanism: 把历史召回与未来预测统一进单个 World DiT：模型按当前观测递归更新固定个数的记忆 token；训练时用同一份记忆同时预测未来帧并重建过去不同时间点的视频片段，给记忆写入施加直接防遗忘监督；推理只读固定记忆 token 无需检索查询，每步耗时恒定。代价是需 3,500 小时轨迹预训练。
+  key_numbers:
+  - RMBench 任务成功率 86.67%，RoboMemArena 82.46%（均超最强基线）
+  - 四项真机长程操作平均成功率 70.83%，较最强基线高 30 个百分点
+  - 记忆预训练使用约 3,500 小时机器人操作轨迹
+  self_measured: []
+  media:
+  - https://worldmemory-anonymous.github.io/media/toast.mp4
+  links:
+  - https://arxiv.org/abs/2612.18403
+  - https://worldmemory-anonymous.github.io/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 WorldMemory: Unifying Recall and Prediction in World Action Models；项目页 200（匿名站点）且含可播 mp4。'
+  tags:
+  - 递归记忆
+  - 过去重建
+  - 恒定开销
+  explain: 解决的也是「历史怎么写进固定大小状态而不被覆盖」：只靠未来预测损失训练递归记忆，模型会扔掉短期没用但几十步后关键的事件。强迫同一份固定记忆同时重建过去多个时间点的片段，等于显式保住历史可逆性；固定 token 数让长程推理成本恒定。
+  detail:
+    position: 世界动作模型往往只预测下一步视觉变化却丢掉早期事件状态，在长程部分可观测任务中因遗忘早期线索而选错动作。
+    io: 输入当前观测与历史递归记忆 token；输出未来场景、机器人动作及（训练期）过去片段重建。
+    steps:
+    - World DiT 根据当前观测递归更新固定长度的记忆 token。
+    - 训练阶段用同一记忆同时优化未来场景预测与历史多时间点视频重建。
+    - 推理阶段直接读取固定数量的记忆 token 生成动作与未来帧，无需额外召回查询。
+    formulas: []
+    train: 需训：约 3,500 小时多样化机器人操作轨迹记忆预训练。
+    diff: 与 armem 相比不仅做单次历史读出辅助任务而是直接重筑多点过去片段且保持固定长度恒定推理复杂度；与 past-wm 相比在同一视觉 DiT 内联合读写。
+    limits: 匿名项目页未披露基座参数量与纯自由生成（无动作）场景迁移效果；3,500 小时预训练门槛较高。
+    has_abstract: true
+  concepts:
+  - 递归状态
+  - 自回放训练
+  - 动作条件控制
+- id: anchorworld
+  title: AnchorWorld
+  arxiv: '2612.18458'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: panopact
+  link_strength: 与 panopact 都在训练之外靠显式共享几何/全景状态拼出一致大世界，那条先补全全景再由视频模型生成，这条免训用最优传输（Wasserstein 重心）在稀疏文本锚点间传特征，并在重叠窗口更新共享 3D 高斯状态。
+  training: 免训
+  status: 速读
+  one_liner: 最优传输对齐锚点提示，共享体素槽无训拼世界
+  mechanism: 免训实现多文本锚点可控的 3D 世界生成：把上下文 token 视作经验分布，通过空间加权 Wasserstein 重心建立锚点间语义-空间对应；稀疏结构与结构潜空间阶段分别做传输条件与预测融合，同时在重叠窗口持续更新共享世界状态；解码时按世界体素与高斯槽位对齐并重分配不透明度，消除拼接缝。
+  key_numbers:
+  - 多锚点场景区域控制与跨窗口解码一致性提升（摘要未给定量指标）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.18458
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 AnchorWorld: Spatially Controllable 3D World Generation via Optimal Transport；comments 为 Preprint，无项目页，media 为空。'
+  tags:
+  - 最优传输
+  - 共享世界状态
+  - 免训融合
+  explain: 对训练无关的多区域文本控制很有启发：很多系统把多段 prompt 硬切或简单加权，特征根本没对齐到空间位置。用 Wasserstein 重心传输 token 分布，再让重叠窗口共同写入同一份体素对齐的 3D 状态，可作为「多区域/多角色提示怎么平顺过渡」的免训参考。
+  detail:
+    position: 既有 3D 世界扩展方法按重叠窗口拼接生成，但多提示之间缺乏特征层面的空间对应，局部高斯解码又会造成边界伪影与参数冲突。
+    io: 输入稀疏文本空间锚点（及可选草图结构）；输出空间连续、区域可控的 3D 高斯世界。
+    steps:
+    - 空间 token 传输：计算空间加权 Wasserstein 重心对齐不同文本锚点的上下文特征。
+    - 分阶段生成：稀疏结构阶段用传输条件，潜空间阶段混合预测，重叠窗口更新共享世界状态。
+    - 协调高斯解码：按世界体素与高斯槽位对齐局部输出，重分配重叠副本不透明度。
+    formulas: []
+    train: 免训：基于预训练 3D 资产生成器的训练无关推理框架。
+    diff: 与 panopact 相比聚焦多文本锚点最优传输与 3DGS 槽位对齐而非全景图记忆；与 worldbind 相比免训且直接产出静态 3D 场景而非动态 4D 视频。
+    limits: 摘要未报告定量基准分数与生成速度；面向 3D 场景而非动态角色长视频。
+    has_abstract: true
+  concepts:
+  - 训练无关
+  - 显式3D缓存
+  - 视野重叠检索
+- id: surfshot
+  title: SurfShot
+  arxiv: '2612.18434'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 位姿视锥
+  parent: raymem
+  link_strength: 与 raymem 都在注意力层面用相机射线构建几何对应，那条用指令相机射线当记忆读取地址，这条把观测表面上的局部射线标架写进统一相机-几何位置编码，并用表面锚定噪声在重拍视频间直接搬运外观。
+  training: 需训
+  status: 速读
+  one_liner: 表面局部射线位置编码加锚定噪声重拍视频
+  mechanism: 面向视频重拍（改相机轨迹同时保住原事件）：一方面提出统一相机-几何位置编码，在有观测表面处放局部射线坐标架建立 token 级对应，无观测处退化为纯相机编码维持大运动控制；另一方面把表面锚定噪声与重渲染源外观一起作为起点状态，仅增加 3.8% 参数。
+  key_numbers:
+  - 仅新增 3.8% 参数量（摘要未给其余定量指标）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.18434
+  - https://leeby68.github.io/SurfShot/
+  note: 雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Surface-Anchored Correspondence Injection for Video Reshooting；项目页 200，无直链 mp4，media 为空。
+  tags:
+  - 表面锚定
+  - 射线位置编码
+  - 视频重拍
+  explain: 把对应关系同时打进「位置编码」和「初始噪声状态」两个入口：有深度/表面的地方按表面局部射线对齐，没观测到的空白区平滑退回相机编码。这和我用渲染器做视角重演时「几何观测区域严格对齐、未观测区域交给渲染器补全」的需求高度一致。
+  detail:
+    position: 视频重拍方法要么隐式依赖模型记对应关系，要么只靠重渲染图像间接注入，在大相机位移下容易丢掉时空与外观一致。
+    io: 输入源视频与目标相机轨迹；输出事件、时空与外观和源视频对齐的新视角视频。
+    steps:
+    - 在观测表面处放置局部射线坐标架，构建统一相机-几何位置编码。
+    - 无观测表面区域自动退化为纯相机位置编码，保证大视角运动可控性。
+    - 构造表面锚定噪声并与重渲染源外观一起注入起始潜状态，直接搬运源视频细节。
+    formulas: []
+    train: 需训：在预训练视频模型上以 3.8% 新增参数微调训练。
+    diff: 与 raymem 相比同时融合局部表面射线 PE 与表面锚定起始噪声；与 recam 相比显式注入表面坐标架而非仅做相机重渲染条件。
+    limits: 摘要未给出具体量化对比分；假设源视频可估计出观测表面几何。
+    has_abstract: true
+  concepts:
+  - 几何对应编码
+  - 旋转位置编码
+  - 位姿对齐检索
+- id: worldtriage
+  title: WorldTriage
+  arxiv: '2612.18338'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: resque
+  link_strength: 与 resque 都处理长程世界模型中的不可靠预测/状态误差，那条把误差反馈回检索筛选，这条作为冻结多模态世界模型的测试时修补层，先判是否介入再按腐蚀类型（局部噪声 vs 后缀冲突）分别路由到时序收缩或最后可信估计器。
+  training: 需训
+  status: 速读
+  one_liner: 先判是否介入再按噪声/冲突分型修补证据
+  mechanism: 把「要不要修」和「按哪种错法去修」分开：事件头利用预测先验与新息把局部嵌入噪声路由到时序收缩；集合级头定位冲突后缀并路由到最后可信估计器；低置信度或无有效锚点走恒等直通（不乱改），修正后重滤波再 rollout。
+  key_numbers:
+  - EPIC-KITCHENS-100（三独立模型）：语义冲突 rollout 风险降 1.095 nats
+  - 未来视频/音频 R@1 分别提升 +4.36 / +12.23 个百分点
+  - 可迁移至 AVE、Transformer 编码器世界模型及同时噪声+冲突场景
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.18338
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 WorldTriage: Typed Evidence Repair for Multimodal World Models；comments 写 Accepted to AAAI 2027. 16 pages, 3 figures（未注明具体赛道，暂按 track=unknown 计 0 档）；无项目页，media 为空。'
+  tags:
+  - 类型化修补
+  - 冲突路由
+  - 冻结适配
+  explain: 直接对应我第三个问题「什么时候取错、取错怎么止损」。它用预测先验与观测新息先分清是随机局部噪声还是语义/状态冲突，没把握就走恒等路径不乱改——调换修补器会变负增益，说明「分型再修」本身很关键。
+  detail:
+    position: 受噪声、延迟或语义冲突污染的多模态观测会扭曲世界模型信念与后续推演，不同损坏类型需要不同修补而不能一刀切。
+    io: 输入带潜在损坏的多模态观测序列与冻结世界模型信念；输出分型修补后的观测信念及更准确的未来预测。
+    steps:
+    - 事件头结合预测先验与观测新息判断是否介入，并将局部噪声路由至时序收缩。
+    - 集合级头定位锚定后缀冲突，路由至最后可信状态估计器。
+    - 低置信度或无效锚点走严格恒等路径；修补后重滤波再送入冻结世界模型 rollout。
+    formulas: []
+    train: 需训：轻量事件头与集合级路由修补层适配冻结多模态世界模型（推理期不改主干权重）。
+    diff: 与 resque 相比是测试时观测分型修补而非训练期误差校准；与 everworld 相比用低维先验-新息检验做轻量门控而非 VLM 语义重判。
+    limits: 验证场景以动作预测与特征 R@1 为主，尚未直接在长程像素级视频生成底座上测试。
+    has_abstract: true
+  concepts:
+  - 学习路由
+  - 记忆写入淘汰
+  - 物理因果评测
+- id: rig-attention
+  title: Rig Attention
+  arxiv: '2612.14551'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 位置时间寻址
+  branch: 重排位置
+  parent: rirope
+  link_strength: 与 rirope 同用训练无关的 RoPE 重映射建跨视角/跨帧几何联系，那条面向单视角图像检索增强，这条把相邻相机 token 的 RoPE 位置重映射到其光线在本相机画面内的落点（含越界延拓），实现免训全分辨率多机位同步世界生成。
+  training: 免训
+  status: 速读
+  one_liner: 把邻机token的RoPE重映射到光线投影坐标
+  mechanism: 把多机位相机标定直接变成免训注意力输入：每个机位各自跑一份冻结视频模型，其自注意力同时读取邻近机位的 token，并把邻机 token 的 RoPE 坐标重指定到该光线在当前机位平面上的投影坐标（超出边界则外推），让跨视角几何对齐且不出现「互抄帧」。
+  key_numbers:
+  - nuScenes 上跨视角误差 MEt3R 0.306（低于所有在该数据集微调的基线）
+  - 多机位同步生成评测（指标与用户研究均列第一，摘要未给其余分项数值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.14551
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Rig Attention: Training-Free Multi-Camera Video Generation；comments 为空，摘要提项目页但未附 URL，media 为空。'
+  tags:
+  - 射线重排
+  - 多机位同步
+  - 免训跨视角
+  explain: 解释得很透：多机位共享注意力在 RoPE 视频模型上会失败，是因为大家共用同套位置网格，结果模型直接把邻居画面复制粘贴过来。按相机标定把邻机 token 的 RoPE 改写成光线投影坐标，每路既保持全分辨率独立文本/条件，又拼出同一物理世界。如果后续做多人多机位代理渲染，这套免训 RoPE 坐标重排能直接拿来用。
+  detail:
+    position: 基于 RoPE 的视频扩散模型缺乏多机位概念：直接共享注意力会因位置坐标相同而互相复制画面，全景拼接又牺牲单视角画质。
+    io: 输入多机位相机标定与各机位文本/条件；输出几何一致且保持单视角全分辨率的多机位同步视频。
+    steps:
+    - 每个机位独立运行冻结模型分支保留各自全分辨率与条件。
+    - 自注意力读取邻近机位 token，按相机标定计算其光线在本机画面及边界外的投影坐标。
+    - 将邻机 token 的 RoPE 位置重赋值为投影坐标后再参与注意力聚合。
+    formulas: []
+    train: 免训：纯推理期 RoPE 位置重分配。
+    diff: 与 rirope 相比基于相机射线几何投影而非特征相似度选位；与 worldbind 相比完全免训且通过修改 RoPE 坐标而非 RGB+XYZ 双路输入。
+    limits: 依赖已知且稳定的相机内外参标定；跨视角读取邻机 token 会按机位数成倍增加注意力计算。
+    has_abstract: true
+  concepts:
+  - 旋转位置编码
+  - 训练无关
+  - 几何对应编码
+- id: animact
+  title: ANIMACT
+  arxiv: '2612.13992'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 评测基准
+  branch: ''
+  parent: wbench-long
+  link_strength: 与 wbench-long 同补长程视频生成的一致性细粒度评测盲区，那条测通用交互世界模型多轮记忆，这条专门解剖多参考角色同屏交互时「身份绑定谁对谁错、多参考负载下外观怎么崩」的 8 项能力探针。
+  training: 不适用
+  status: 速读
+  one_liner: 专测多参考角色同屏交互归属与负载崩坏基准
+  mechanism: 构建面向多参考角色动画视频生成的人工细粒度基准：317 个故事覆盖 64 个角色与 13 个道具，其中 95% 为多角色同框、每条挂 1–4 个参考资产，结合 14 项总指标与 8 类能力探针（参考保真、角色分配、动作执行、接触与交互边、身份保持等）评估 6 套参考生视频系统（1,902 条片）。
+  key_numbers:
+  - 317 条人工核验故事（95% 多角色，1–4 参考资产），评测 6 系统共 1,902 条视频
+  - 40% 的剧本角色交互边未发生
+  - 随参考资产数增加，实体存在度稳但外观一致性下降
+  - 仅 6.4% 片段通过全部适用评估轴
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.13992
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 ANIMACT: What Breaks When Characters Meet? A Capability Taxonomy for Multi-Reference Animated Video Generation；comments 为 v1 version，OpenReview 命中 ICLR 2027 匿名在审（forum ZixclIQSem）；无项目页，media 为空。'
+  tags:
+  - 多角色基准
+  - 交互归属
+  - 参考负载
+  explain: 几乎就是为「多角色离场重入与外观绑定」写的诊断说明书：当参考数量往上加时，角色「还在画面里」通常保得住，但「衣服细节/外貌一致性」会下滑，而且 40% 的角色交互动作归属会出错（谁打谁、谁拿什么）。这个拆解正好提示我在做多角色 proxy 时要把交互归属与外观绑定分开测。
+  detail:
+    position: 既有参考生视频评测只看单角色外观或通用画质，无法拆解多角色同屏交互时的角色分配错误、物理接触缺失与随参考数量增长的身份退化。
+    io: 输入带 1–4 个参考资产及角色交互剧本的提示；输出 14 项总评与 8 类细粒度能力探针得分。
+    steps:
+    - 收集 317 条多角色交互剧本与 64 角色/13 道具参考资产及视觉动作标注。
+    - 在 6 套参考生视频系统生成 1,902 条片段，按 8 类能力探针做人工细粒度评审。
+    - 对照自动化 AI 裁判与人类个体/聚合评分的一致性差异。
+    formulas: []
+    train: 不适用：人工构建评测基准与诊断体系。
+    diff: 与 wbench-long 相比聚焦多参考角色交互归属与负载退化；与 proxygenbench 相比专测多参考角色动画而非单场景结构代理遵循。
+    limits: 核心标注依赖人工评审（摘要指出 AI 裁判仅能反映聚合趋势、不能替代逐条人审），评测扩展成本较高。
+    has_abstract: true
+  concepts:
+  - 记忆评测基准
+  - 物理因果评测
+  - 实体挂载
+- id: semwm
+  title: SemWM
+  arxiv: '2612.10366'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 训练侧
+  branch: 因果蒸馏
+  parent: solarrenderer
+  link_strength: 同样基于冻结 MiniMax-H3 底座把离线模型改造成 4 步流式交互世界模型，那条做通用结构代理渲染，这条通过语义动作库、分阶段因果滑窗注意力+首块 sink 及因果一致性蒸馏在约 10K 数据上完成低成本流式化。
+  training: 需训
+  status: 速读
+  one_liner: H3分阶段改滑窗与首块sink，10K片段4步流式
+  mechanism: 在冻结 MiniMax-H3 上用约 10K 标注片段构造一/三人称 4 步流式世界模型：用动作描述句初始化可学习语义动作库并与注意力 LoRA 联合优化；随后分阶段引入全片分块因果注意力、滑窗 KV 缓存与首块 attention sink，防止同时切换因果方向与截断历史导致失控；最后接在线因果一致性蒸馏与 AR DMD。
+  key_numbers:
+  - 基于冻结 MiniMax-H3 底座，一/三人称各用约 10K 标注片段训成 4 步流式模型
+  - 消融证明分阶段流式改造优于直接滑窗训练（摘要未给定量数值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.10366
+  - https://liyuyao1216.github.io/SemWM/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 SemWM: Data-Efficient Streaming World Models with Semantic Action Priors；项目页 200，无直链 mp4，media 为空。'
+  tags:
+  - 分阶段因果
+  - 首块锚点
+  - 语义动作库
+  explain: 直接跑在 MiniMax-H3 上的改造经验非常实用：离线全向模型如果要转成「滑窗 KV + 首块 sink + 4 步流式」，绝不能一步把因果遮罩和历史截断全打开，必须分阶段切才不会把控制先验震碎。它把语义句子初始化成动作库再配注意力 LoRA，也正好契合动态 Prompt 控制。
+  detail:
+    position: 构建流式世界模型通常要海量动作数据并从头训控制分支，把离线视频模型直接转成少步滑窗流式推理又极易崩溃。
+    io: 输入文本语义动作指令与初始画面；输出 4 步流式生成的交互式一/三人称视频。
+    steps:
+    - 由运动描述句初始化可学习语义动作库，与注意力 LoRA 在离线阶段联合训练。
+    - 分阶段引入全片块因果注意力、滑窗 KV 缓存与首块 attention sink 避免控制退化。
+    - 应用在线因果一致性蒸馏与自回归分布匹配蒸馏压至 4 步推理。
+    formulas: []
+    train: 需训：在冻结 MiniMax-H3 底座上用 ~10K 片段分阶段适配与 4 步蒸馏。
+    diff: 与 solarrenderer 相比同样改造 MiniMax-H3 但聚焦动作驱动流式化与分阶段因果切换；与 causal-forcing 相比先借助文本动作库保住预训练先验。
+    limits: 摘要未报具体 VBench 与动作准确率数值；仍需 ~10K 动作标注片段训练。
+    has_abstract: true
+  concepts:
+  - 少步蒸馏
+  - 分块因果缓存
+  - 全局锚点KV
+  - 滑窗注意力
+- id: source-motion-forcing
+  title: Source Motion Forcing
+  arxiv: '2612.10325'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 训练侧
+  branch: 因果蒸馏
+  parent: causal-forcing
+  link_strength: 与 causal-forcing 同在改进块因果 AR 扩散模型的训练监督，那条重对齐去噪分布，这条指出普通流匹配只监督加噪未来块、导致写入 KV 缓存的干净历史源状态缺少运动梯度，加训练期位移回归头直接监督 KV 源状态。
+  training: 需训
+  status: 速读
+  one_liner: 直接监督写入KV缓存前的干净历史位移
+  mechanism: 针对块因果自回归视频扩散只监督「加噪未来目标」而通过跨块注意力间接反向传播至历史 KV 的信用分配缺陷：在写入 KV 缓存前的干净历史中间层特征上挂一个训练期轻量头，直接回归下一块的 2D 位移，强化写入 KV 的运动信号；推理期完全摘除，零额外开销。
+  key_numbers:
+  - Wan2.1 上训练加速：第 50 epoch 即追平标准 FM 第 70 epoch
+  - 5-epoch 抛物线测试准确率 37.99% → 48.32%，潜空间预测 MSE 降 24.8%
+  - 推理期零额外开销
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.10325
+  note: 雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Source Motion Forcing for Trajectory-Consistent Causal Video Generation；comments 为空，无项目页，media 为空。
+  tags:
+  - 历史源监督
+  - 位移回归头
+  - 零推理开销
+  explain: 直指我最关心的「KV 缓存里到底存了什么」：如果训练损失只打在下一块的噪声预测上，前一块干净历史写进 KV 缓存时其实没收到足够强的「物体下一刻往哪走」监督。在写进 KV 前的源特征上挂个训练期 2D 位移监督头，不改推理架构就能把因果缓存的轨迹质量提一截。
+  detail:
+    position: 块因果 AR 视频扩散以流匹配监督加噪未来块，写进 KV 缓存的干净历史状态只能靠跨块注意力间接拿梯度，运动轨迹易漂移。
+    io: 输入视频块序列；输出具备更准轨迹保持的因果 AR 生成器（推理期与原模型结构完全相同）。
+    steps:
+    - 分析确认未来位移信息已在 KV 路由前的干净历史中间特征中涌现。
+    - 训练期在干净历史对象 token 上挂载轻量头直接回归下一块 2D 位移（SMF）。
+    - 推理阶段移除辅助回归头，保持零推理延迟增长。
+    formulas: []
+    train: 需训：在 Wan2.1 等块因果 AR 视频扩散训练阶段附加 2D 位移辅助监督。
+    diff: 与 causal-forcing 相比监督落点在干净历史 KV 源表示而非教师噪声轨迹；与 dynamics-forcing 相比聚焦 2D 对象位移显式回归且推理零开销。
+    limits: 需要训练数据中的 2D 对象位移标注或追踪信号；超长多分钟视频下的缓解上限未在摘要给出。
+    has_abstract: true
+  concepts:
+  - 教师强制
+  - 分块因果缓存
+  - 流式分块推理
+- id: acvm-memory
+  title: ACVM
+  arxiv: '2612.09161'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 框架层
+  branch: ''
+  parent: everworld
+  link_strength: 与 everworld 都用外置智能体管理长视频跨段记忆，那条构建几何+事件双记忆并判有效性，这条把每段生成结果以「关键帧+文字描述」成对存入视觉记忆，由语言智能体读文字决定下一段带哪几帧和指令给生成器。
+  training: 免训
+  status: 速读
+  one_liner: 帧配文字摘要作外部记忆，智能体读文选参考帧
+  mechanism: 把语言智能体的规划能力与视频生成器的像素生成用「带文字注记的视觉记忆」接起来：智能体先把抽象长提示拆成带子目标的分段计划；每段生成后把关键帧与对应文字描述配对入库；下一段开始前，智能体先读文字记忆推理哪些角色、物体和动作必须延续，再把选中帧配简短取用指令喂给视频生成器。
+  key_numbers:
+  - 长视频多段实验显示角色、物体与场景跨段保持一致（摘要未给定量数值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.09161
+  note: 雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Agent-Controlled Visual Memory for Video Generation（正文简称框架，无官方缩写，暂用 ACVM）；comments 为空，无项目页，media 为空。
+  tags:
+  - 图文记忆对
+  - 智能体选帧
+  - 跨段一致
+  explain: 思路干净可复现：生成器不懂全局叙事、智能体看不懂原始潜张量，于是记忆做成「帧 + 自然语言摘要」成对存储——智能体只靠读文字就能推理「下一段需要把哪几张旧帧拿出来保角色和道具」，再传给生成器做参考条件。正好对应我的「动态 Prompt + 角色视觉记忆库」设计。
+  detail:
+    position: 纯靠分段文本提示驱动长视频生成会迅速丢失角色身份与跨段连贯性，而语言智能体又无法直接操纵生成器内部潜空间。
+    io: 输入抽象/组合长视频指令；输出跨段角色与场景一致的长视频；中间产物为「帧-文本描述」视觉记忆库。
+    steps:
+    - 语言智能体将抽象提示规划为含子目标的分段脚本与提示词。
+    - 每段生成后将代表帧与其内容文字描述配对写入视觉记忆。
+    - 下一段生成前智能体检索文字记忆、选定需延续的角色/物体帧并附取用指令送入生成器。
+    formulas: []
+    train: 免训：外置语言智能体调度既有视频生成器。
+    diff: 与 everworld 相比用轻量的「帧+文字描述」配对记忆代替独立几何与事件双库及评审模块；与 worldrehearsal 相比专做分段叙事选帧而非闭环运动控制。
+    limits: 摘要零定量指标、未说明基准数据集与底座模型；参考帧数量上限与多角色重入精细度待正文核。
+    has_abstract: true
+  concepts:
+  - 检索增强
+  - 训练无关
+  - 实体挂载
+- id: statewam
+  title: StateWAM
+  arxiv: '2612.11841'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: persistentmem
+  link_strength: 与 persistentmem 同解决长程下记忆与几何对齐及旧证据更新，那条把持续 RGB-D 做几何对齐喂进视频世界模型，这条把多视角特征抬到 3D 体素网格并用可见性线索修订过时占据（状态演化），同时拼入局部-全局本体感觉快照（状态保留）。
+  training: 需训
+  status: 速读
+  one_liner: 3D体素按可见性修旧，拼历史快照稳长期状态
+  mechanism: 将「状态演化」与「状态保留」拆开并立：空间侧把视觉特征抬升至共享 3D 体素网格跨视角/跨时间融合，并依据当前可见性主动修订失效体素（剔除过时证据）；时间侧保留受本体感觉条件的近邻与关键历史快照；两组 token 共同条件视频-动作生成，且训练期有 State-to-World 潜空间预测监督（推理期零解码开销）。
+  key_numbers:
+  - 零样本全视角黑屏遮挡下超越 X-WAM 最高 24.3 个百分点
+  - 真机长程任务成功率 68.5%（提升 +42.5 个百分点）
+  - RMBench 74.1%；RoboTwin 2.0 Clean/Random 达 93.6% / 93.1%
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.11841
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 StateWAM: Persistent World State for World Action Models；comments 为空，无项目页，media 为空。'
+  tags:
+  - 三维体素更新
+  - 可见性修旧
+  - 双态记忆
+  explain: 最值得学的是「用可见性线索主动修订体素里的过时证据」：如果某个物体被搬走了或状态变了，当前视角明明看到了空位，旧记忆如果还不删就会继续鬼影重重。体素负责随视野实时改写空间状态，关键快照负责留住不再在视野内的历史。
+  detail:
+    position: 既有世界动作模型仅靠预测未来，在部分可观测或长程遮挡下无法持续维护可更新的持久世界状态。
+    io: 输入多视角观测与本体感觉；输出更新后的 3D 体素+快照状态、未来预测与动作序列。
+    steps:
+    - 几何引导状态更新：将多视角特征抬升至共享 3D 体素网格，结合可见性擦除过期占据。
+    - 局部-全局状态召回：按本体感觉筛选近期与关键历史紧凑快照。
+    - 训练期用 State-to-World 模块对齐当前与未来多视角潜表示（推理期移除）。
+    formulas: []
+    train: 需训：联合训练体素状态更新、快照召回与视频-动作生成主干。
+    diff: 与 persistentmem 相比用共享 3D 体素与可见性显式修旧而非持续 RGB-D；与 worldmemory 相比有显式 3D 体素结构而非纯隐式递归 token。
+    limits: 面向机器人操作（依赖相机参数与本体感觉），跨开放场景动态角色渲染迁移未测。
+    has_abstract: true
+  concepts:
+  - 显式3D缓存
+  - 记忆写入淘汰
+  - 动作条件控制
+- id: spatial-scenetok
+  title: Spatial SceneTok
+  arxiv: '2612.11483'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 位姿视锥
+  parent: raymem
+  link_strength: 与 raymem 同用相机光线代替深度估计来给潜在空间记忆寻址，那条按射线合并视频生成潜块，这条把 SceneTok 的固定长度潜空间记忆槽绑定到 3D 区域，用无参数的「像素块中心射线-空间单元」对应关系同时引导写入与渲染读取。
+  training: 需训
+  status: 速读
+  one_liner: 潜记忆槽锚定3D区域，射线无参引导读写
+  mechanism: 探究固定长度瓶颈记忆为何输给保留全部观测特征的 highway 架构：发现除容量限制外，丢掉记忆与渲染器之间的几何对应才是关键。提出空间放置的 SceneTok 变体，把每个潜变量槽位绑定到固定 3D 区域，用参数无关的射线-空间单元关系指导写入与渲染读取。
+  key_numbers:
+  - 同等 500 场景 token 下（CLEVR-TR），空间放置使平均 PSNR 提升 3.04 dB
+  - MultiShapeNet 六组规模与容量配比下 PSNR 稳定提升 0.70–1.08 dB
+  - 遮蔽几何选定单元可使渲染画面产生局部可控变化
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.11483
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Placing the Bottleneck: Spatial Latent Scene Representations for World Models（正文中称为 spatially placed SceneTok，无独立缩写，暂命名 Spatial SceneTok）；OpenReview 命中 NeurIPS 2026 WM_PAI Workshop Poster（forum tF9ZjOqfmR）；无项目页，media 为空。'
+  tags:
+  - 空间潜槽
+  - 射线读写
+  - 固定瓶颈
+  explain: 做了一个非常扎实的对照实验：哪怕记忆槽数量一模一样（500 个 token），没有空间布局的固定瓶颈还是比保留原始观测的 highway 差 1.5 dB；只要把每个潜槽固定挂在 3D 区域并用射线去读写，PSNR 立刻涨 3.04 dB，而且遮掉哪几个槽位画面就只改那块地方——说明「定长记忆 + 几何寻址」可以兼顾容量收敛与局部可控。
+  detail:
+    position: 固定大小场景记忆瓶颈虽能控制显存不随观测增长，但往往因丢失记忆槽与渲染视角间的几何关系而显著劣化新视角质量。
+    io: 输入多视角观测图像与相机射线；输出固定槽位数目的 3D 放置场景潜记忆与新视角渲染图像。
+    steps:
+    - 将 SceneTok 的固定长度潜记忆槽显式分配到 3D 空间网格区域。
+    - 利用无参数的「图像块中心射线-3D 单元」几何关系引导记忆写入。
+    - 渲染器按目标视角射线从对应空间潜槽读取特征进行重建。
+    formulas: []
+    train: 需训：在 CLEVR-TR 与 MultiShapeNet 上训练编码器、空间瓶颈写入与渲染解码器。
+    diff: 与 raymem 相比服务于定长场景潜记忆瓶颈（固定 3D 区域槽位）而非动态追加的射线记忆库；与 svsm 相比用 3D 区域放置补回空间可编辑性。
+    limits: 目前主要验证在合成静态多物体数据集（CLEVR-TR、MultiShapeNet），对动态视频与真实复杂场景的适用性待考。
+    has_abstract: true
+  concepts:
+  - 潜在记忆库
+  - 位姿对齐检索
+  - 视野重叠检索
+- id: ovggt-pp
+  title: OVGGT++
+  arxiv: '2612.08657'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 容量管理
+  parent: rememsplat
+  link_strength: 与 rememsplat 都做流式长序列几何模型的恒定显存控制，那条以旧高斯重渲染替代特征检索并增量修旧，这条免训结合基于 FFN 残差打分的 token 级缓存压缩与「固定坐标核心 + 动态视角覆盖」整帧锚点，避免逐 token 淘汰碎裂参考。
+  training: 免训
+  status: 速读
+  one_liner: 整帧锚点防参考碎裂，FFN残差筛KV恒定显存
+  mechanism: 针对纯粹 token 级 KV 淘汰会把参考帧打碎、导致流式 3D 几何漂移的问题，免训耦合两套机制：Self-Selective Token Caching 按 FFN 残差幅值选高贡献 token（兼容 FlashAttention）；Frame-Coherent Retention Anchor 保留少量完整锚帧（首几帧钉死公共坐标系，动态槽随探索换入新视角）；再由后端相似变换对齐与闭环拼接街景尺度。
+  key_numbers:
+  - 提出 BLS-20K 超长有界场景流式推理基准
+  - 恒定 VRAM 包络下处理任意长度视频，重建精度在等总内存下超越纯 token 淘汰
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.08657
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 OVGGT++: Stable KV-Cache Retention for Constant-Cost Streaming Visual Geometry；comments 为空，无项目页，media 为空。'
+  tags:
+  - 锚帧防碎
+  - 恒定显存
+  - 流式几何
+  explain: 给出了一个我之前做 KV 淘汰时容易踩的坑：只按 token 打分淘汰，留下的历史是零散碎片，模型慢慢失去完整的几何坐标系参考。保留少数「完整锚帧（最初几帧钉坐标系 + 少数动态换入新视角帧）」再配合局部 token 筛选，既守住显存红线又保住整帧空间锚定。
+  detail:
+    position: 流式几何基础模型在长视频中 KV 缓存迅速爆显存，而纯 token 级淘汰会打碎完整参考帧，造成跨长程几何坐标漂移。
+    io: 输入任意长度流式 RGB 视频；输出恒定显存开销下的 3D 几何重建与相机位姿估计。
+    steps:
+    - Self-Selective Token Caching 按 FFN 残差幅值对 token 评分筛选，兼容 FlashAttention。
+    - Frame-Coherent Retention Anchor 固定早期参考帧作坐标核心并动态轮换覆盖新视角的完整锚帧。
+    - 后端通过相似变换对齐、闭环检测与接缝平滑拼接大尺度区块。
+    formulas: []
+    train: 免训：外挂于流式几何模型推理阶段的训练无关缓存保留与后端拼接框架。
+    diff: 与 rememsplat 相比免训且直接操作注意力 KV 缓存与锚帧集合；与 linearvggt / framevggt 相比强调整帧锚定防止纯 token 淘汰导致的几何碎裂。
+    limits: 摘要未报具体定量重建指标与 FPS；聚焦几何重建/位姿估计而非直接像素生成。
+    has_abstract: true
+  concepts:
+  - KV压缩或淘汰
+  - 全局锚点KV
+  - 训练无关
+  - 流式分块推理
+- id: cswm
+  title: CS:WM
+  arxiv: '2612.08155'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 代码定状态
+  parent: codev
+  link_strength: 与 codev 同属「可执行代码维护世界状态、神经渲染器出图」路线，那条面向通用跨粒度代理与 CodeVid-Bench，这条专门把 10 人实时对战的 CS2 拆成「智能体编写的 Rust 确定性代码引擎 + 类型化观测接口 + 共享地图感知视频 Transformer」，离屏动作绝不丢、多视角切换共享同一份世界状态。
+  training: 需训
+  status: 速读
+  one_liner: Rust代码引擎推10人状态，共享渲染器切视角
+  mechanism: 把多智能体环境中的「可执行动态」与「观察者渲染」彻底解耦：代码智能体编写的可执行 Rust 引擎联合解析所有智能体动作并推进唯一、观察者无关的持久世界状态；随后通过类型化状态-观测接口传给共享地图感知视频 Transformer，为任意指定机位生成 720p 第一人称视频。
+  key_numbers:
+  - CS2（10 智能体、7 张地图）：单张初始帧生成 8s 720p 视频，145 视角中位像素误差 22.4/255
+  - Rust 引擎 rollout 无需额外微调在 40 视角中有 34 视角轨迹误差在 100 世界单位内
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.08155
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 CS:WM: A Coactive Code World Model for Multi-Agent Environments；comments 为空，无项目页，media 为空。'
+  tags:
+  - 确定性引擎
+  - 多智能体
+  - 观察者解耦
+  explain: 多角色世界模型里最标准的「状态在代码里、视角在渲染器里」样本：10 个玩家同时行动、大量动作发生在当前镜头之外，如果在像素空间硬推，离屏状态必丢；放到 Rust 引擎统一推进世界状态，再给任意观察者切视角出 720p 视频，不仅状态严格守恒，还天然支持多机位切换一致性。
+  detail:
+    position: 单视角像素世界模型把环境物理演化与画面生成耦合在一起，多智能体并发交互下离屏事件丢失且切换视角无法共享同一世界。
+    io: 输入多智能体联合动作与选定观察者机位；输出 8 秒 720p 第一人称观测视频及持久世界状态。
+    steps:
+    - 由代码智能体生成可执行 Rust 游戏状态引擎，联合结算全部智能体动作。
+    - 通过类型化状态-观测接口将引擎当前视角所需状态投影为渲染条件。
+    - 共享地图感知视频 Transformer 根据首帧与接口条件生成 720p 视频。
+    formulas: []
+    train: 需训：训练共享地图感知视频 Transformer 渲染器；Rust 引擎由代码智能体自动编写。
+    diff: 与 codev 相比专注 10 人并发多智能体观察者解耦与 Rust 引擎；与 twin-in-the-loop 相比直接把完整多体状态推进放在可执行代码里而非仅存物体位姿孪生。
+    limits: 当前实例化高度绑定 CS2 游戏领域（7 张固定地图），跨开放世界泛化能力待验证。
+    has_abstract: true
+  concepts:
+  - 代码定状态
+  - 结构条件渲染
+  - 动作条件控制
+- id: lost-in-rotation
+  title: Lost in Rotation
+  arxiv: '2612.08128'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 评测基准
+  branch: 世界相对连贯性
+  parent: persistence-floors
+  link_strength: 与 persistence-floors 同为拆解世界模型记忆物理失效的诊断性基准，那条测场景记忆保持下限，这条证明且实测滑窗注意力、对角线性注意力与 Delta 规则线性注意力都无法在训练视界外精确复合 SO(3) 旋转，在 360° 全景回访时必然丢失绝对朝向与早期画面。
+  training: 不适用
+  status: 速读
+  one_liner: 证伪现有滑窗与线性注意力难保SO(3)旋转回访
+  mechanism: 从群论与算子性质诊断视频世界模型为何「转一圈回来不认得原景」：理论证明线性注意力只有在状态转移矩阵同时满足「非交换（non-commuting）」且「保范（norm-preserving）」时才能精确复合三维旋转；构建已知旋转球体基准与 360° 全景相机旋转基准，验证现有滑窗与线性注意力超越训练窗口后必定漂移。
+  key_numbers:
+  - 球体旋转基准与真实 360° 全景回访基准下系统实测（摘要未给定量数值）
+  - 揭示线性注意力对角转移（交换）与 Delta 规则（门未饱和时收缩状态）均破坏 SO(3) 复合
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.08128
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Lost in Rotation: Video World Models Cannot Track SO(3) State；arXiv 提交日为 2026-11-30（2612 编号按 2026-12 月归档）；comments 为空，无项目页，media 为空。'
+  tags:
+  - 旋转群诊断
+  - 全景回访
+  - 线性注意力
+  explain: 直接用数学把「为什么很多线性注意力/滑窗模型转完 360° 回来画面全变了」讲死：SO(3) 旋转群是非交换且正交保范的，现有高速线性注意力为了省算力用的对角转移（天然可交换）或带衰减的 Delta 规则（范数缩水），数学上就注定记不住连续旋转组合。做旋转回访评测时，这个球体/全景基准比模糊的 PSNR 更有诊断力。
+  detail:
+    position: 视频世界模型常宣称具备长程记忆，但是否真正能像物理模拟器那样精确复合三维相机与物体旋转 SO(3) 状态缺乏检验。
+    io: 输入带已知连续旋转控制的球体序列或 360° 全景相机轨迹；输出超视界旋转追踪与原视角回访一致性诊断。
+    steps:
+    - 理论分析滑窗 softmax 与线性注意力状态转移矩阵对 SO(3) 非交换保范复合的表达约束。
+    - 构造合成已知旋转球体基准测试训练长度外推下的姿态保持。
+    - 在真实 360° 全景相机往返旋转轨迹上检验回访原视角的画面复现能力。
+    formulas: []
+    train: 不适用：理论证明与诊断评测基准。
+    diff: 与 persistence-floors 相比专攻 SO(3) 旋转群复合的数学缺陷与 360° 全景回访；与 longwm-bench 相比隔离出纯旋转姿态追踪能力而非综合任务。
+    limits: 摘要未给出评测的基准模型清单与量化误差数字。
+    has_abstract: true
+  concepts:
+  - 记忆评测基准
+  - 物理因果评测
+  - 递归状态
+- id: vipfixer
+  title: ViPFixer
+  arxiv: '2612.09748'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 位置时间寻址
+  branch: 重排位置
+  parent: worldtrace
+  link_strength: 与 worldtrace 都在 RoPE 位置编码上动手脚防止参考/历史复制错位，那条在槽位重编号时把 key 反旋回内容空间，这条发现视角突变时 3D RoPE 会把相邻帧错绑成同一视角导致「复制上一张图」，提出 View-Shift-RoPE（VSRoPE）与锚定照片记忆（APM）。
+  training: 需训
+  status: 速读
+  one_liner: VSRoPE防视角跳变抄前帧，缓存锚定照片记忆
+  mechanism: 针对视频扩散模型修补 3DGS 渲染时遇视角跳变（view shift）就会直接复制上一帧的病灶：提出视角自适应 VAE 对每组机位独立编码避免共享潜变量混合前后视图；提出 VSRoPE 学习视角依赖的时间位置编码解除错误时空绑定；并在自注意力缓存中直接锚定参考原片作为 Anchored Photographic Memory（APM）稳住长程因果生成。
+  key_numbers:
+  - 跳变视角基准上过渡帧 PSNR 提升 +0.90 dB 且推理成本更低
+  - Nerfbusters 与 DL3DV 标准集达 SOTA（摘要未给全部分项数值）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.09748
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 ViPFixer: View-Aware Video Diffusion with Anchored Photographic Memory for Repairing 3D Gaussian Splatting Renders；comments 为 Under review，OpenReview 与 Crossref 暂未检索到对应录用记录；无项目页，media 为空。'
+  tags:
+  - 视角突变编码
+  - 照片锚定缓存
+  - 渲染修复
+  explain: 精准定位了视频 VAE 和 3D RoPE 在「视角突变/切镜头」时的两个隐蔽故障：VAE 把跳变前后的帧压进同一个时间潜块会糊在一起，而固定步长的 3D RoPE 会让新视角帧发现「上一帧时间位置离我最近」，从而触发抄上一帧的惯性。VSRoPE + 缓存里永久锚定真实参考图（APM），对于后续处理跨镜头/切机位代理渲染极其对症。
+  detail:
+    position: 用视频扩散模型修复 3DGS 渲染伪影时，遇视角跳变会因时间 VAE 混叠与 3D RoPE 邻近偏置而把旧视角图像强行复制到新视角上。
+    io: 输入受损 3DGS 渲染视频与参考照片集；输出无跨视角重影、细节锐利的长程修复视频。
+    steps:
+    - 视角自适应 VAE 按相机分组独立编码，防止突变前后视图在潜空间混叠。
+    - View-Shift-RoPE（VSRoPE）引入视角依赖时间位置编码，解除强平滑复制偏置。
+    - 自注意力缓存挂载 Anchored Photographic Memory（APM）直注真实参考图并稳住因果 rollout。
+    formulas: []
+    train: 需训：联合微调视角自适应编码、VSRoPE 与基于 APM 缓存的扩散修复器。
+    diff: 与 worldtrace 相比处理的是视角跳变下的 3D RoPE 邻近偏置而非长程槽位重编号；与 surfshot 相比额外修正了 VAE 时间压缩混叠问题。
+    limits: 定位是 3DGS 渲染后处理修复而非从头动作交互生成，依赖已有的真实参考照片集合。
+    has_abstract: true
+  concepts:
+  - 旋转位置编码
+  - 全局锚点KV
+  - 结构条件渲染
+- id: motif
+  title: MoTIF
+  arxiv: '2612.10066'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 内容学习寻址
+  branch: 外部检索库
+  parent: refforce-stream
+  link_strength: 与 refforce-stream 都面向多主体参考视频生成的身份保持与控制分离，那条按对象维护带失效权重的流式参考图记忆，这条将每个主体的「身份、空间轨迹、局部动作」彻底解耦并自动从野外视频抽取三元组训练，支持把不同动作视频与非对齐主体跨时空组合。
+  training: 需训
+  status: 速读
+  one_liner: 多主体身份轨迹动作三解耦，支持非对齐迁移
+  mechanism: 构建自动数据流水线从野外视频抽取每个主体解耦的身份外观、空间轨迹与姿态关键帧/动作视频，并设计表示把三者严格绑定到各自实体上而不互相污染；模型可沿着时间线组合不同来源的多主体动作与轨迹，在无动作控制的区间也能生成连贯过渡动作。
+  key_numbers:
+  - 多主体时序组合：姿态误差降低 17%，身份准确率达最强基线 2.5 倍
+  - 支持非空间对齐的动作迁移，且随主体数增加性能保持稳定（摘要未给主体上限数值）
+  self_measured: []
+  media:
+  - https://motif-video.github.io/media/previews/0008.mp4
+  links:
+  - https://arxiv.org/abs/2612.10066
+  - https://motif-video.github.io/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 MoTIF: Motion, Trajectory, and Identity Factorization for Multi-Subject Video Generation；项目页 200 且含可播 mp4。'
+  tags:
+  - 身份轨迹解耦
+  - 多主体组合
+  - 跨源迁移
+  explain: 与我做「多角色 + 动作/位姿库 + 外观绑定」非常互补：很多参考生成模型只要换个位置或动作幅度，人物外观就随动作参考视频的体型/位置一起跑偏。把身份、轨迹、动作三要素在表示层彻底拆开再绑定回主体编号，且能用无标注野外视频自动抽训练对，是很扎实的多角色绑定路线。
+  detail:
+    position: 可控视频生成常要求动作参考在空间和视角上与目标输出对齐，导致动作与身份、位置耦合，难以在多主体场景里自由组合。
+    io: 输入各主体的身份参考图、空间轨迹与局部动作视频/姿态关键帧；输出多主体身份准确且动作轨迹可控的视频。
+    steps:
+    - 自动流水线从野外视频抽取出解耦的身份、轨迹与动作控制并建立实体绑定标签。
+    - 建模表示在时间轴上对每个主体分别保持身份、轨迹与动作正交不串扰。
+    - 在多主体组合及无动作控制过渡区间生成连贯动作与一致外观。
+    formulas: []
+    train: 需训：基于自动抽取的三元解耦控制语料微调多主体视频生成模型。
+    diff: 与 refforce-stream 相比侧重身份-轨迹-动作三要素因子分解与组合而非流式多轮版本淘汰；与 animact 相比是生成方法而非纯评测基准。
+    limits: 摘要未披露基础视频模型规模、生成时长上限与主体数量上限。
+    has_abstract: true
+  concepts:
+  - 实体挂载
+  - 动作条件控制
+  - 检索增强
+- id: phyevo-bench
+  title: PhyEvo-Bench
+  arxiv: '2612.10183'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 评测基准
+  branch: 状态转移评测
+  parent: wbench-long
+  link_strength: 与 wbench-long 同关注长程/交互状态演化的可靠评测，那条偏重交互世界模型长程记忆，这条专门设立「遮挡后状态保持（SP）」与「交互初期状态演化（IE）」双指标评测 18 个模型，并提出免训的历史引导状态纠偏（HSR）。
+  training: 免训
+  status: 速读
+  one_liner: 遮挡持久与交互演化双准则评测加免训纠偏
+  mechanism: 提出物理状态演化基准 PhyEvo-Bench，分 State Persistence（考察典型运动与遮挡后物体状态连贯）与 Interaction Evolution（考察交互触发时刻的状态合理响应）两大判据；并针对实测中「遮挡后与交互起手最易崩坏」的共性，设计免训的 History-Guided State Rectification（HSR）用可靠早期状态校准后续异常状态。
+  key_numbers:
+  - 涵盖 18 个预测型与生成型世界模型的先导评测（摘要未给具体分数）
+  - 发现物理失真集中爆发在遮挡后与交互起始时刻
+  self_measured: []
+  media:
+  - https://1imingwan.github.io/phyevo/assets/sp-bin.mp4
+  links:
+  - https://arxiv.org/abs/2612.10183
+  - https://1imingwan.github.io/phyevo/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Evaluating Physics Evolution Ability of World Models: Benchmark, Criteria, and Rectification；项目页 200 且含可播 mp4。'
+  tags:
+  - 遮挡持久性
+  - 交互演化
+  - 免训纠偏
+  explain: 非常直白地指出世界模型出物理 bug 的两个高发时间点：刚从遮挡后面走出来、以及刚发生交互接触的那几帧。它的 HSR 免训做法也很轻量——直接拿前面可靠状态去拉回后面明显走偏的物理状态，既能拿来做评测也能直接当推理期纠偏对比基线。
+  detail:
+    position: 现有评测难以有效识别世界模型在物理状态演化上的两类典型错误：遮挡后对象状态断裂，以及交互触发瞬间状态响应失真。
+    io: 输入视频或预测状态序列；输出 SP（状态持久性）与 IE（交互演化）评测结果，或经 HSR 免训纠偏后的未来预测。
+    steps:
+    - 在代表性运动、遮挡与交互场景下按 SP 与 IE 双准则评估 18 个世界模型。
+    - 定位物理异常高发于遮挡恢复与交互起始阶段。
+    - HSR 在推理期提取早期可靠历史状态对后续失真状态做免训纠偏。
+    formulas: []
+    train: 免训：基准评测结合推理期免训历史引导状态纠偏（HSR）。
+    diff: 与 wbench-long 相比显式隔离「遮挡持久」与「交互起手」双维度并附带免训纠偏方法；与 worldtriage 相比关注物理状态纠偏而非多模态嵌入损坏分型。
+    limits: 摘要未公开 18 个模型的量化分表与 HSR 纠偏具体提升幅度；HSR 的状态提取方式须正文核。
+    has_abstract: true
+  concepts:
+  - 物理因果评测
+  - 记忆评测基准
+  - 训练无关
+- id: memwin
+  title: MemWin
+  arxiv: '2612.10626'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: rememsplat
+  link_strength: 与 rememsplat 同在把 4D 场景长视频推理压到恒定显存，那条针对 3DGS 用重渲染代替检索，这条免训让前馈 4D 模型在每个窗口固定携带「查询帧（统一全局尺度基准）+ 全程稀疏关键帧记忆」，在 2000 帧视频上把 3D 追踪 APD 最高提 0.64，并建 HOT3D-Long 基准揭露现有插值评测盲区。
+  training: 免训
+  status: 速读
+  one_liner: 查询帧锚尺度配稀疏关键帧，免训跑2000帧4D
+  mechanism: 解决前馈 4D 模型官方长视频分段模式（各自定尺度或块间传递轨迹）随长度崩溃的问题：MemWin 在每个推理窗口保留最初查询帧（统一所有块到同一尺度并保持查询身份）和分散在全程的稀疏关键帧记忆，免训插进 4 套 4D 模型并以恒定 GPU 显存跑到 2000 帧；另发现均匀 32 帧插值在旧基准就能拿 0.92+ APD，遂构建含短时突发运动的手物交互长视频 HOT3D-Long。
+  key_numbers:
+  - 2000 帧长视频上 3D 点追踪 APD 较官方长视频模式最高提升 +0.64（恒定 GPU 显存）
+  - 即插即用适配 4 套前馈 4D 模型，免重新训练
+  - 证明旧基准 32 帧插值真值即达 ≥0.92 APD，发布 HOT3D-Long 填补短突发动作盲区
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.10626
+  - https://flopwise.github.io/memwin/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 MemWin: Training-Free Online Inference for Feed-Forward 4D Models on Long Videos, and What Benchmarks Miss；项目页 200，无直链 mp4，media 为空。'
+  tags:
+  - 查询帧定尺
+  - 稀疏关键帧
+  - 插值盲区
+  explain: 两个地方很硬核：第一，技术上证明长程 4D 推理要同时守住「不丢查询身份」和「所有块共享同一尺度」两条铁律，只要每个窗口把第一查询帧钉在头里再搭稀疏全局关键帧记忆就能免训跑 2000 帧；第二，方法学上抓出了「长视频基准拿 32 帧均匀插值就能刷到 0.92 分」的伪长程问题，对设计自己的长视频回访评测很有警醒。
+  detail:
+    position: 前馈 4D 模型长视频分块推理时要么丢掉查询帧身份、要么块间尺度漂移，且现有长视频基准因运动平缓而被稀疏插值轻松糊弄过去。
+    io: 输入长达数千帧的 RGB 长视频与点查询；输出恒定显存、统一尺度下的长程 4D 点追踪结果。
+    steps:
+    - 每个滑动窗口强制保留初始查询帧作为身份锚与全局尺度参考。
+    - 从全历史中维护一组稀疏分散的关键帧记忆拼入当前窗口。
+    - 构建含高频短时手物突发运动的 HOT3D-Long 基准检验稠密在线推理必要性。
+    formulas: []
+    train: 免训：训练无关的在线窗口与关键帧记忆推理方案（适配 4 套 4D 模型）。
+    diff: 与 ovggt-pp 相比核心是保留查询帧定统一尺度做 4D 动态点追踪而非单纯位姿/静态场景几何；与 rememsplat 相比免训且面向点查询前馈 4D 模型。
+    limits: 面向 4D 动态点追踪与重建而非直接生成新视频；稀疏关键帧的选择策略在剧烈场景切换下的表现须正文核。
+    has_abstract: true
+  concepts:
+  - 训练无关
+  - 全局锚点KV
+  - 显式3D缓存
+  - 记忆评测基准
+- id: worldbind
+  title: WorldBind
+  arxiv: '2612.11686'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 代码世界模型
+  branch: 神经渲染器
+  parent: ref-renderer
+  link_strength: 与 ref-renderer 同在用参考资产结合结构渲染生成 4D/多视角可控视频，那条偏重视角参考渲染，这条用成对 RGB + 颜色编码的世界坐标 XYZ 作为显式引导（RGB 给外观、XYZ 锚定引导视频与参考图的对应区域），靠单目视频跨时间重投影自监督训练即可把单一模型用到 6 项 4D 组合任务。
+  training: 需训
+  status: 速读
+  one_liner: RGB配着色XYZ世界坐标图，显式绑定多主体4D
+  mechanism: 针对视频模型虽能画好外观却常把引导信号错配到错误参考实体的问题，把「成对 RGB 与着色编码的 3D 世界坐标 XYZ」作为显式对应输入：RGB 传递参考主体外观，共享世界坐标 XYZ 把引导视频的每个空间区域精确绑到对应参考图；训练仅靠单目视频跨时间重投影（从其他帧渲染引导帧以破除复制捷径），无需手工控制或成对编辑数据；推理可由 LLM 智能体在 Blender 中编排 4D 场景。
+  key_numbers:
+  - 单个模型统一完成 6 项 4D 组合任务，在相机重定向与运动编辑上超越专用基线
+  - 比标准微调需要更少训练迭代（摘要未给具体定量数值）
+  self_measured: []
+  media:
+  - https://worldbind.github.io/assets/video/worldbind_cover.mp4
+  links:
+  - https://arxiv.org/abs/2612.11686
+  - https://worldbind.github.io/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 WorldBind: Explicit Correspondence Makes 4D Composition Easy；项目页 200 且含可播 mp4。'
+  tags:
+  - 代理编排
+  - 跨帧重投影
+  - 坐标色编码
+  explain: 把 proxy 做得极其聪明：除了给渲染器喂参考图 RGB，还直接把 3D 世界坐标 XYZ 编码成颜色通道一起喂进去，让渲染器在像素/潜空间级别直接查「引导图这块坐标对应哪个参考主体」，并且推理端直接接 LLM 在 Blender 里摆 4D 场景，几乎就是现成的「多角色/多物体代理绑定规范」。
+  detail:
+    position: 4D 组合需把来自不同图像/视频的多个主体放入共享场景并控制运动与相机，现有视频模型因对应关系隐式而常把参考外观贴错区域。
+    io: 输入多主体参考图像/视频与 Blender 等生成的 RGB+XYZ 世界坐标引导视频；输出跨时间与多主体外观对齐的 4D 合成视频。
+    steps:
+    - 将共享 3D 世界坐标 XYZ 编码为彩色通道并与参考 RGB 配对输入模型。
+    - 训练阶段用单目视频跨时间重投影（用他帧可见内容渲染当前引导帧）消除复制捷径。
+    - 推理阶段配合 LLM 智能体在 Blender 中 authoring 4D 场景直接驱动生成。
+    formulas: []
+    train: 需训：在单目视频跨时间重投影数据上微调视频模型，无需成对编辑标注。
+    diff: 与 ref-renderer 相比用 XYZ 世界坐标色编码显式绑定多参考主体而非仅靠单视角渲染；与 proxyeditor 相比面向多参考 4D 合成而非编辑局部差量。
+    limits: 摘要未公布各基准具体指标数值；跨时间重投影对非刚体大形变遮挡区域的泛化需正文核。
+    has_abstract: true
+  concepts:
+  - 结构条件渲染
+  - 几何对应编码
+  - 代码定状态
+- id: worldwithin
+  title: WorldWithin
+  arxiv: '2612.16406'
+  date: '2026-12-01'
+  precision: month
+  venue: AAAI 2027
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: persistentmem
+  link_strength: 与 persistentmem 同为弥合视角空间视频与持久世界空间场景，那条靠外置持久 RGB-D 记忆对齐，这条在视频扩散模型内部引入与视频 token 并行交互的可学习场景寄存器（scene registers），通过有向自注意力保留原视频通路并经锚点局部解码器直接落成可重复渲染的统一 3DGS，且经分布匹配蒸馏压到 4 步。
+  training: 需训
+  status: 速读
+  one_liner: 视频扩散内嵌场景寄存器，4步联产持久3DGS
+  mechanism: 在原生世界空间联合生成视频与持久 3D 场景：与视频 token 共享文本/图像/相机条件的同时维护一组可学习场景寄存器，寄存器间相互通信并整合多视角视频状态（有向自注意力不破坏原视频分支），锚点局部解码器把场景寄存器解码为统一 3D 高斯场景，再以视频扩散评分作蒸馏信号将联合视频-场景生成器蒸馏至 4 步采样。
+  key_numbers:
+  - 联合视频与 3DGS 场景生成器蒸馏至 4 步采样
+  - 在 T2V、I2V 及单图条件 WorldScore-Static 上具强 3D 与光度一致性（摘要未给数值）
+  self_measured: []
+  media:
+  - https://lynne2k.github.io/WorldWithin/assets/worldwithin_demo.mp4
+  links:
+  - https://arxiv.org/abs/2612.16406
+  - https://lynne2k.github.io/WorldWithin/
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 WorldWithin: Native 3D Scene Generation in World Space with Video Diffusion Priors；arXiv comments 仅项目页，项目页 200 且明确标示 AAAI 2027 录用（含可播 mp4，未标具体赛道，暂按 track=unknown 计 0 档）。'
+  tags:
+  - 场景寄存器
+  - 四步场景蒸馏
+  - 原生高斯
+  explain: 把 3D 高斯表示作为「可学习场景寄存器」直接嵌进视频扩散的主干里，用有向自注意力保证它能吸收视频先验却不弄坏原视频分支，最后 4 步一起吐出持久 3DGS 场景供任意新轨迹反复渲染——比生成后再去做事后重建省事且不易几何撕裂。
+  detail:
+    position: 传统相机条件视频扩散只生成视角空间潜变量而非持久世界空间场景，需要事后三维重建才能得到可任意漫游的显式资产。
+    io: 输入文本/首帧与相机条件；输出 4 步生成的视角视频与可沿新相机轨迹重复渲染的统一 3DGS 场景。
+    steps:
+    - 引入与视频 token 并行交互的可学习场景寄存器，并用有向自注意力保护原视频通路。
+    - 结构化初始化建立寄存器-场景对应后，用新视角可微渲染与深度正则联合精修 3DGS。
+    - 利用视频扩散评分同时监督直接视频潜变量与 3DGS 渲染潜变量，蒸馏至 4 步。
+    formulas: []
+    train: 需训：两阶段联合训练（结构初始化+可微渲染精修）及 4 步场景蒸馏。
+    diff: 与 persistentmem 相比把 3D 场景作为模型内部可微寄存器与视频同步生成并蒸馏至 4 步；与 world-p3 相比需训且产出静态 3DGS 世界资产。
+    limits: 摘要未报 WorldScore-Static 具体数值；主要面向静态场景（WorldScore-Static），动态多物体交互能力未提及。
+    has_abstract: true
+  concepts:
+  - 显式3D缓存
+  - 潜在记忆库
+  - 少步蒸馏
+- id: loxi-edit
+  title: Loxi-Edit
+  arxiv: '2612.12697'
+  date: '2026-12-01'
+  precision: month
+  venue: ''
+  lane: 位置时间寻址
+  branch: 锚 sink
+  parent: rolling-forcing
+  link_strength: 与 rolling-forcing 同用首帧 sink + 局部滑窗做流式自回归生成，那条解决通用长视频滚动误差，这条针对 1.3B 4 步实况视频角色替换，用双流非对称注意力（只看时间对齐的驱动潜帧 + 参考图 + 首帧 sink + 短目标窗）与跨时间步阶段局域强迫（Stage-Local Forcing）在 4 卡跑出 41 FPS。
+  training: 需训
+  status: 速读
+  one_liner: 参考图+首帧sink+时间对齐驱动流41FPS换人
+  mechanism: 1.3B 四步自回归扩散流式角色替换模型：每帧 query 只读时间对齐的驱动流潜特征，同时通过双流非对称注意力挂载参考图、首帧输出作 attention sink 与短目标滑窗；四步去噪拆到两阶段多卡流水，Stage-Local Forcing 让每阶段第二步直接复用本地缓存里更干净的前步历史，配合跨时间步微调与成对同演数据实现 41 FPS / 397 ms 端到端低延迟。
+  key_numbers:
+  - 1.3B 模型四步去噪，4× RTX PRO 6000 达 41 FPS（480×832），24fps 流稳态延迟 397 ms
+  - 长短视频 MLLM-Score 分别为 4.372 与 4.397（盲测首选率 64.4%）
+  - 驱动视频仅读时间对齐单帧特征（非全上下文注意力）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.12697
+  note: '雷达自动入库 2026-12-15，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams；comments 为 36 pages, 10 figures，无项目页，media 为空。'
+  tags:
+  - 双流非对称
+  - 首帧注意力锚
+  - 阶段局域强迫
+  explain: 虽然主打实时角色替换，但它的注意力布局与缓存在「驱动引导 + 参考身份保持 + 流式 AR」上极具参考价值：参考图 + 首帧 sink + 短目标窗保住角色身份与当前帧连续，驱动流只做逐帧时间对齐读入避免干扰外观，把多步去噪拆阶段复用本地缓存也是很工程化的低延迟设计。
+  detail:
+    position: 直播流式角色替换既要严丝合缝跟随输入帧动作与背景，又要在自回归长程滚动下不丢失参考角色身份，同时满足实时吞吐。
+    io: 输入实时驱动视频流与单张目标角色参考图；输出保持原动作与场景、角色外观替换为参考身份的实时视频流。
+    steps:
+    - 双流非对称注意力：当前 query 仅读取时间对齐的驱动潜帧，同时关注参考图、首帧 sink 与短目标窗口。
+    - 跨时间步微调 + 成对同演训练数据让模型适应相邻去噪步历史条件。
+    - 四步拆两阶段流水执行 Stage-Local Forcing，复用本地缓存中更干净的目标历史避免跨卡传缓存。
+    formulas: []
+    train: 需训：基于同源表演双角色合成对数据做跨时间步微调与 4 步阶段局域蒸馏。
+    diff: 与 rolling-forcing 相比加入参考图长期锚定与时间对齐驱动流；与 refforce-stream 相比专注于单角色实时替换流水线而非多轮多对象版本淘汰。
+    limits: 多卡（4× RTX PRO 6000）流水硬件开销大；单参考静态外观对剧烈侧颜/多角色切换的鲁棒性待正文核。
+    has_abstract: true
+  concepts:
+  - 全局锚点KV
+  - 滑窗注意力
+  - 流式分块推理
+  - 少步蒸馏
