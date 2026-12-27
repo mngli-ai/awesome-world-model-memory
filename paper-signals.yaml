@@ -20657,6 +20657,52 @@ papers:
     - https://api.crossref.org/works
     - https://huggingface.co/datasets/shenlehan/MSAV-Script-100K
     verification_outcome: no_publication_evidence
+  prax:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.41068
+    evidence: 2026-12-27 入库三层核验：arXiv 2612.41068 abs 与 export API（HTTP 200）comments 仅含页数与项目页/仓库/模型链接，无会议录用声明；官方项目页（HTTP 200）明确标为 Preprint 2026；OpenReview notes/search（HTTP 200）无命中；Crossref（HTTP 200）无出版记录。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-27'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.41068
+    - https://arxiv.org/abs/2612.41068
+    - https://multimedia-semantic-analytics-lab.github.io/Prax/
+    - https://github.com/Multimedia-Semantic-Analytics-Lab/Prax
+    - https://huggingface.co/tyfeld/Prax
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  slotcommit:
+    name: ICLR
+    year: 2027
+    status: accepted
+    track: main
+    source: https://arxiv.org/abs/2612.35706
+    evidence: 2026-12-27 入库三层核验：arXiv 2612.35706 comments 明确声明「Accepted at ICLR 2027」，官方项目页（https://uark-aicv.github.io/slotcommit/，HTTP 200）同步标注「ICLR 2027」；OpenReview notes/search（HTTP 200）命中同题主会投稿门户（forum i0Au2NJZgv，sim=1.0，ICLR 2027 Conference Submission）；Crossref（HTTP 200）无正式出版记录。依据作者 arXiv 录用声明、项目页与 OpenReview 主会门户互证定为 accepted（track=main）。
+    verification_confidence: medium
+    checked_at: '2026-12-27'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.35706
+    - https://arxiv.org/abs/2612.35706
+    - https://uark-aicv.github.io/slotcommit/
+    - https://openreview.net/forum?id=i0Au2NJZgv
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: confirmed_publication
+  vfedbench:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.37224
+    evidence: 2026-12-27 入库三层核验：arXiv 2612.37224 abs 与 export API（HTTP 200）comments/journal_ref 均为空；OpenReview notes/search（HTTP 200）无命中；Crossref（HTTP 200）无出版记录。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-27'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.37224
+    - https://arxiv.org/abs/2612.37224
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
 project_shortlist:
   位置时间寻址:
     worldtrace: 优先读：把记忆内容与位置地址分开，借鉴分布内虚拟位置重写；适合先做推理期位置消融。

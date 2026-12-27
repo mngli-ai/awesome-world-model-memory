@@ -52686,3 +52686,140 @@ nodes:
   concepts:
   - 代码定状态
   - 实体挂载
+- id: prax
+  title: Prax
+  arxiv: '2612.41068'
+  date: '2026-12-24'
+  precision: day
+  venue: ''
+  lane: 训练侧
+  branch: 三段训练
+  parent: history-forcing
+  link_strength: 同样在自回归视频生成中缓解教师强制训练与采样历史推理之间的曝光偏差，Prax 引入历史自适应残差移位监督（HAS）与跨组噪声耦合时序对齐（TSA）
+  training: 需训
+  status: 速读
+  one_liner: 连续视觉语义瓶颈加残差移位监督，治自回归曝光漂移
+  mechanism: 存什么：多模态大模型自回归预测的 512 维紧凑连续视觉语义瓶颈 token，作为 5B 视频 DiT 的直接条件。怎么读写：训练期通过历史自适应监督（HAS）按前一组预测残差动态平移下一组监督目标，避免扰动历史后与固定真值冲突，并配跨组噪声耦合与交叉注意力时序位置注入（TSA）及视频奖励后训练。代价：需联合训练 MLLM 语义预测器、通道瓶颈与 5B 视频合成器，推理引入自回归 MLLM 前向开销。
+  key_numbers:
+  - VBench Semantic Score 82.83（较 5B Wan2.2-TI2V 基线 +5.82，超 14B Bernini 82.49，摘要自报）
+  - VBench Overall Consistency 27.93（较 5B 基线 +5.52，摘要与项目页自报）
+  - OpenVE-Bench 视频编辑综合分 3.26，超越 8.3B–13B 统一模型（摘要与项目页自报）
+  - 512 维连续语义瓶颈使预测 token FVD 由 483 降至 402（-17%，项目页自报）
+  self_measured: []
+  media:
+  - https://github.com/Multimedia-Semantic-Analytics-Lab/Prax/releases/download/v1.0-assets/prax_demo.mp4
+  links:
+  - https://arxiv.org/abs/2612.41068
+  - https://multimedia-semantic-analytics-lab.github.io/Prax/
+  - https://github.com/Multimedia-Semantic-Analytics-Lab/Prax
+  - https://huggingface.co/tyfeld/Prax
+  note: '雷达自动入库 2026-12-27，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Plan Where You Can Predict: Continuous Visual Semantics for Video Generation；官方项目页标为 Preprint 2026，Demo 视频直链已实测 HTTP 206。'
+  tags:
+  - 连续语义瓶颈
+  - 历史残差监督
+  - 时序语义对齐
+  explain: 做自回归视频生成时，训练期给模型看真实历史、推理期却只能吃自己生成的带误差历史，硬把扰动后的历史再对齐到固定参考帧反而会把合理变化压坏。Prax 先把高维视觉特征压进好预测的 512 维连续语义瓶颈，再用「残差移位监督」让下一段目标跟着前一段预测偏差顺势平移，最后叠加跨组时序语义对齐与视频奖励后训练，用 5B 底座跑出优于更大统一模型的语义与一致性。
+  detail:
+    position: 解决多模态大模型自回归连续视觉语义规划中「高维特征难预测」与「扰动历史暴露偏差冲突固定监督目标」的两难。
+    io: 输入文本提示或编辑指令；MLLM 自回归输出 512 维连续视觉语义 token 序列驱动 5B 视频扩散变换器生成或编辑视频。
+    steps:
+    - 学习紧凑 512 维通道瓶颈，以微小先验保真度换取从文本自回归预测的高可预测性。
+    - 训练期采用历史自适应监督（HAS），依据前一组特征残差动态平移下一组参考目标以保留局部增量。
+    - 引入时序语义对齐（TSA）耦合跨组采样噪声并在交叉注意力中注入时序位置，随后在生成视频上做奖励后训练。
+    formulas: []
+    train: 需训：训练 MLLM 连续语义预测器、512 维瓶颈投影与 5B 视频合成器及合成视频奖励后训练。
+    diff: 不同于静态固定真值教师强制或离散 VQ token，保留连续语义表征并用残差平移避免历史扰动目标冲突。
+    limits: 主打语义规划与 5B 尺度 T2V/V2V 编辑，未针对多角色离场重入身份账本或分钟级 3D 回访建图设计。
+    has_abstract: true
+  concepts:
+  - 教师强制
+  - 自回放训练
+  - 学习路由
+- id: slotcommit
+  title: SlotCommit
+  arxiv: '2612.35706'
+  date: '2026-12-21'
+  precision: day
+  venue: ICLR 2027
+  lane: 内容学习寻址
+  branch: 学习路由
+  parent: slotmemory
+  link_strength: 同样使用槽位式对象记忆处理视频多实体时序跟踪，SlotCommit 揭示时序对比损失抑制空闲槽接纳新进物体的获取-维持权衡，提出激活门控延迟一致性约束
+  training: 需训
+  status: 速读
+  one_liner: 门控延迟开启槽间对比，解耦新旧物体获取与记忆维持
+  mechanism: 存什么：视频逐帧对象中心槽位（slot）表征及每槽的激活提交门控状态。怎么读写：当新物体入场时，空闲槽在首次激活瞬间先自由适配新外观而不受槽间时序对比（SSC）约束；仅当激活门触发提交后，自下一帧转移起才开启 SSC 锁定历史外观，并通过提交代价反向训练激活决策。代价：训练期需协同优化槽提取器与提交门控（推理开销与原模型持平，约 3.54 ms/帧）。
+  key_numbers:
+  - MOVi-C 空闲槽新物体获取率 27.5% -> 50.9%（同架构基线对比，摘要自报）
+  - MOVi-C 新进与常驻物体分槽联合表征分 25.5% -> 33.2%（摘要自报）
+  - YouTube-VIS / MOVi-C FG-ARI 69.3 -> 79.9 优于 SlotContrast，推理耗时 3.53 -> 3.54 ms/帧（项目页自报）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.35706
+  - https://uark-aicv.github.io/slotcommit/
+  note: 雷达自动入库 2026-12-27，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Learning When Temporal Consistency Should Begin in Video Object-Centric Learning；arXiv comments 与官方项目页均标明 Accepted at ICLR 2027，OpenReview 门户 i0Au2NJZgv 暂仍显示 Conference Submission。
+  tags:
+  - 延迟一致约束
+  - 槽位激活门控
+  - 新旧物体解耦
+  explain: 做视频多物体记忆时，我们总想把同一角色的槽位锁稳，但过早加时序一致性约束会逼着空闲槽也贴合上一帧状态，结果新角色入场时要么抓不住、要么硬塞进已有角色的槽里发生串槽。SlotCommit 给每个槽加了一道「激活提交门」：新物体刚进来先让空闲槽专心认领、不加一致性惩罚，确认入账后再在下一帧启动锁定，直接把新物体获取率从 27.5% 拉到 50.9%。
+  detail:
+    position: 揭示无监督视频对象中心学习中「维持常驻物体稳定」与「空闲槽获取新入场物体」之间的获取-维持权衡。
+    io: 输入连续视频帧序列；输出逐帧解耦且时序一致的对象槽表征（新进物体与常驻物体分离占位）。
+    steps:
+    - 定义与重建激活门绑定的槽级提交状态，空闲槽首次激活前不施加槽间时序对比（SSC）约束。
+    - 槽位激活提交后，从下一帧转移起正式启用 SSC 锁定其跨帧外观与身份连贯性。
+    - 将首次启用的 SSC 损失反传至激活门，使槽招募决策感知表征一致性代价；推理期零额外门控负担。
+    formulas: []
+    train: 需训：训练期联合优化对象中心槽提取器与激活门控延迟 SSC 损失（ICLR 2027 录用）。
+    diff: 不同于全局统一步长的时序对比损失，按每槽激活时点动态延迟开启一致性约束以防止串槽吞并。
+    limits: 验证集中在无监督对象分解与跟踪基准（MOVi-C/E、YouTube-VIS），未直接耦合大规模视频扩散生成。
+    has_abstract: true
+  concepts:
+  - 学习路由
+  - 实体挂载
+  - 记忆写入淘汰
+- id: vfedbench
+  title: vFedBench
+  arxiv: '2612.37224'
+  date: '2026-12-22'
+  precision: day
+  venue: ''
+  lane: 评测基准
+  branch: 世界相对连贯性
+  parent: worldscore
+  link_strength: 同样针对视频生成与世界模型多维度失败做细粒度评测，vFedBench 采用联邦种子防泄漏协议与八项故障清单审计图生视频模型，实测揭露 minimax h3-max 在 28% 片段失稳主体外观
+  training: 免训
+  status: 速读
+  one_liner: 联邦盲测审计图生视频榜，揭露主力28%主体失真
+  mechanism: 存什么：由多机构基于共享种子模板独立生成的私有图生视频测试样本及双盲成对投票与 8 项失败清单（指令遵循、一致性、稳定性、物理合理性等）。怎么读写：所有评分结果先提交承诺，再由公开随机信标抽取子集进行第三方审计以防刷榜与训练集污染。代价：依赖多机构人力成对标注与故障清单核验，单次更新组织成本高于纯自动指标。
+  key_numbers:
+  - 累计 4,457 次盲测成对投票与 9,010 次八项故障清单评分（摘要自报）
+  - 所有被测模型在刚体碰撞故障率达 57%–94%（摘要自报）
+  - minimax h3-max 综合偏好排名居首但在 28% 片段出现主体外观保持失败（对比 gemini omni flash 为 5%，摘要自报）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.37224
+  note: '雷达自动入库 2026-12-27，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 vFedBench: An Auditable Manipulation-Resistant Leaderboard for Image-to-Video Models；对 MiniMax-H3 系列的主体外观保持短板（28% 失败率）给出重要第三方量化参照。'
+  tags:
+  - 联邦盲测审计
+  - 八项失败清单
+  - 主体失真测度
+  explain: 公开评测榜的提示词用久了容易泄露进训练集，而且单看一个偏好胜率会把具体短板盖住。vFedBench 搞了一套防刷榜的联邦盲测流程，把每道题先提交再随机抽审，同时附上八项具体的物理和一致性故障清单。非常有意思的是，它实测发现综合偏好排第一的 minimax h3-max，竟然在 28% 的片段里没保住主体外观（是 gemini omni flash 5% 的五倍多），直接印证了在 H3 上做角色外观绑定和记忆纠偏的必要性。
+  detail:
+    position: 解决传统 I2V 公开排行榜提示词泄漏、中心化筛选操纵以及单一偏好排名掩盖物理/一致性故障的缺陷。
+    io: 输入共享种子模板生成的私有图文测试集；输出防篡改审计排名与八项细粒度失败率剖面。
+    steps:
+    - 多机构依据共享随机种子模板各自生成私有测试样本，防止提示词污染训练集。
+    - 收集双盲成对偏好投票与涵盖提示遵循、一致性、稳定性、物理合理性的八项故障清单。
+    - 先承诺提交全量评分再借公开随机性抽样审计，拆解「偏好第一」模型在主体保持与刚体碰撞上的真实失败率。
+    formulas: []
+    train: 免训：纯评测协议与人类多维审计基准。
+    diff: 不同于单一 ELO 胜率榜，用联邦私有抽审防作弊并显式暴露偏好排名与主体一致性/物理碰撞的背离。
+    limits: 当前覆盖主流商业 I2V 片段（未专门针对分钟级多角色离场重入场景设计长时评测）。
+    has_abstract: true
+  concepts:
+  - 记忆评测基准
+  - 物理因果评测
