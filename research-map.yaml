@@ -52823,3 +52823,136 @@ nodes:
   concepts:
   - 记忆评测基准
   - 物理因果评测
+- id: worldpace
+  title: WorldPACE
+  arxiv: '2612.40834'
+  date: '2026-12-24'
+  precision: day
+  venue: ''
+  lane: 训练侧
+  branch: 因果蒸馏
+  parent: self-forcing
+  link_strength: 同样通过自生成历史滚动对齐消除世界模型曝光偏差，WorldPACE 在后训练阶段引入价值引导物理交互校准、对齐自强迫与真实观测落地特征对齐
+  training: 需训
+  status: 速读
+  one_liner: 价值校准加对齐自强迫，后训练稳住长程物理演化
+  mechanism: 存什么：由冻结策略在价值引导下探索得到的物理交互轨迹经验及真实观测特征锚点。怎么读写：后训练阶段先执行价值引导校准（value-guided calibration），驱动冻结策略遍历多样接触交互以校准物理结果；再用对齐自强迫（aligned self-forcing）消除自回归滚动预测偏差，配合落地特征对齐（grounded feature alignment）将空间结构与运动锚定回真实观测。代价：依赖价值引导交互采集与额外后训练开销。
+  key_numbers:
+  - WorldArena 2.0 与真实操作评测综合预测分提升 38%（摘要自报）
+  - 分布外（OOD）场景物理与感知预测分提升 50%（摘要自报）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.40834
+  note: '雷达自动入库 2026-12-28，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 WorldPACE: Physically Aligned Post-Training for Reliable World Modeling；arXiv comments 标明 CVPR 2027 Submission，暂未录用。'
+  tags:
+  - 对齐自强迫
+  - 物理落地对齐
+  - 价值引导校准
+  explain: 世界模型生成的画面看着逼真，但长程推演里经常出现穿模、接触力学错乱或状态跳转幻觉，根源是训练监督对真实物理动力学约束不足、自回归滚雪球把小偏差放大。WorldPACE 在后训练里先用价值信号引导冻结策略多探各种接触交互来校准物理结果，再用对齐自强迫消除预测偏差、把空间结构和运动特征牢牢钉回真实观测，在 WorldArena 2.0 和 OOD 场景分别涨分 38% 和 50%。
+  detail:
+    position: 解决世界模型长程预测中感知逼真但接触动力学与对象状态转移失真的物理对齐后训练框架。
+    io: 输入当前观测与动作交互轨迹；输出经物理对齐后训练、长程动力学与空间结构更可靠的世界模型预测视频。
+    steps:
+    - 通过价值引导校准驱动冻结策略覆盖多样物理交互，收集并校准对应的真实物理结果。
+    - 采用对齐自强迫（aligned self-forcing）在滚动预测中消除暴露偏差与累计失真。
+    - 引入落地特征对齐（grounded feature alignment），将预测的空间结构与运动持续锚定至真实观测特征。
+    formulas: []
+    train: 需训：针对预训练世界模型执行价值引导校准、对齐自强迫与落地特征对齐后训练。
+    diff: 区别于纯感知分布匹配的自强迫，将物理交互价值校准与真实观测特征锚定耦合进自强迫后训练。
+    limits: 主要在 WorldArena 2.0 与具身操作交互场景验证，未专门针对开放多角色长镜头外观绑定设计。
+    has_abstract: true
+  concepts:
+  - 自回放训练
+  - 教师强制
+  - 物理因果评测
+- id: vs-code-bench
+  title: VS-Code Bench
+  arxiv: '2612.34255'
+  date: '2026-12-21'
+  precision: day
+  venue: ''
+  lane: 评测基准
+  branch: ''
+  parent: code2video-compass
+  link_strength: 同样评测编码智能体以可执行代码生成与编辑视频的能力，VS-Code Bench 构建 1,373 例统一视觉代码基准并与 MiniMax-H3 及 Ref2VA 直接同题对照
+  training: 免训
+  status: 速读
+  one_liner: 可执行视觉代码评测，同题对照MiniMax-H3
+  mechanism: 存什么：覆盖图像生成编辑（523 例）、视频生成编辑（500 例：生成 200 与编辑 300）及 7 类像素视觉任务（350 例）共 1,373 例任务提示、输入清单与可复现参考指标。怎么读写：要求编码智能体通过 SVG、Pillow、Blender 等可执行程序产出图像、视频或数值数组，按统一分项规则与开源/商业视频生成模型（含 MiniMax-H3、MiniMax-H3 Ref2VA）在 400 例对齐媒体任务上同题对比。代价：揭示代码方案结构精准而外观真实感偏弱、像素生成器反之的权衡边界。
+  key_numbers:
+  - 共 1,373 例任务：图像生成 275、图像编辑 248、视频生成 200、视频编辑 300、像素级视觉 350（摘要与官方仓库自报）
+  - 100 例对齐视频生成：GPT-6.3 Astra+Codex 76.51 vs MiniMax-H3 54.34（官方仓库自报）
+  - 100 例对齐视频编辑：GPT-6.3 Astra+Codex 78.30 vs MiniMax-H3 Ref2VA 48.15（官方仓库自报）
+  self_measured: []
+  media:
+  - https://raw.githubusercontent.com/Zed-deZ/VS-Code-Bench/main/assets/vs-code-bench.png
+  links:
+  - https://arxiv.org/abs/2612.34255
+  - https://github.com/Zed-deZ/VS-Code-Bench
+  - https://huggingface.co/datasets/galaxyKr/VS-Code-Bench
+  note: '雷达自动入库 2026-12-28，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 VS-Code Bench: Evaluating Coding Agents as General-Purpose Visual Problem Solvers；总览配图已实测 HTTP 200，官方对照表直接给出 MiniMax-H3 与 MiniMax-H3 Ref2VA 在结构与精确编辑上的定量差距。'
+  tags:
+  - 可执行视觉码
+  - 视频代码对照
+  - 精确真实权衡
+  explain: 扩散模型画出来的视频很好看，但改局部很容易连带改坏周边文字或几何，出错了也很难溯源；反过来让大模型直接写 SVG/Blender 代码出视频，每一步都能精准控制，但画面质感不如生成模型。VS-Code Bench 用 1,373 道题（含 500 道视频生成与编辑题）把这两派拉到同一张考卷上比拼，直接测出在 200 道对齐视频题里代码智能体比 MiniMax-H3 与 Ref2VA 高出 22 到 30 分，定量坐实了「代码定精确状态 + 渲染器补画面真实感」的互补必要性。
+  detail:
+    position: 首个以可执行代码作统一接口、横跨图像/视频生成编辑与像素级视觉预测的综合对照基准。
+    io: 输入任务提示与素材清单；编码智能体输出可执行视觉代码与渲染产物，按源任务评测准则给出 0-100 综合分。
+    steps:
+    - 收集并整理 523 例图像、500 例视频（生成 200 + 编辑 300）及 350 例 7 类像素视觉任务构成 1,373 例基准。
+    - 令多模态编码智能体调用 SVG/Pillow/Blender 等原语生成或局部修改视觉程序，与视觉生成/专用模型同题对照。
+    - 在 400 例对齐媒体任务与 349 例像素任务上统计结构精度、局部保真与外观运动差距。
+    formulas: []
+    train: 免训：纯开源评测基准与打分代码套件。
+    diff: 不同于只测理解或只测单类图形的基准，首次将视频生成/编辑、图像编辑与像素视觉统一进可执行代码评比并与 MiniMax-H3 直接对标。
+    limits: 偏重结构化、可编程与局部精确编辑任务，对高拟真自然光影与复杂开放世界角色交互的覆盖有限。
+    has_abstract: true
+  concepts:
+  - 可执行评测
+  - 代码定状态
+  - 记忆评测基准
+- id: re3d
+  title: Re3D
+  arxiv: '2612.39166'
+  date: '2026-12-23'
+  precision: day
+  venue: ''
+  lane: 几何位姿寻址
+  branch: 显式几何库
+  parent: streamreason
+  link_strength: 同样在视频上构建并动态更新显式 3D 空间记忆，Re3D 免训协同感知与重建双智能体按缺失线索递归选帧写回 3D 地图，再经证据门控做空间推理
+  training: 免训
+  status: 速读
+  one_liner: 递归挑帧写回3D地图，证据门控驱动免训空间推理
+  mechanism: 存什么：从粗到细递归演化的显式 3D 场景地图及经证据门控校验的空间线索集。怎么读写：免训编排三智能体闭环——Perceiver 借助工具解析当前帧并在 3D 地图上量测定位缺失线索；Reconstructor 主动探索与缺失线索相关的新视频帧并写回 3D 地图补充几何证据，双方交替循环精化地图；最后经 Evidence Gate 核验有效线索送入 Reasoner 输出空间推理结论。代价：多轮选帧、工具测量与 3D 地图增量重建推高推理耗时。
+  key_numbers:
+  - VSI-Bench 73.9（超越 Cambrian-S 67.5 与 GPT-5.4 55.5，摘要自报）
+  - STI-Bench 46.3、UCS-Bench 45.9、OVO-S-Bench 49.1，开源权重方案第一（摘要自报）
+  self_measured: []
+  media: []
+  links:
+  - https://arxiv.org/abs/2612.39166
+  note: '雷达自动入库 2026-12-28，字段据摘要，待人工核（仅指科研内容精读，发表核验已在本轮执行）。arXiv 原题 Re3D: Towards Agentic Spatial Reasoning via Recursive 3D-Guided Evolution from Videos。'
+  tags:
+  - 递归三维演进
+  - 主动选帧写回
+  - 证据门控推理
+  explain: 多数视频空间推理系统只抽固定几帧就硬答，漏掉关键遮挡视角就容易猜错。Re3D 把 3D 场景地图当成一块能不断写回补漏的显式空间记忆：感知智能体先在现有 3D 地图上量一圈找出哪里信息不全，重建智能体立刻回视频里精准挑出相关新帧把 3D 地图补细，反复几轮后再过一道证据门控把靠谱线索交给推理智能体，全程免训就在 VSI-Bench 拿到 73.9。
+  detail:
+    position: 解决视频空间推理中固定采帧视野不全、缺乏显式 3D 空间记忆主动写回与证据校验的免训智能体框架。
+    io: 输入视频流与空间问题；内部递归演化显式 3D 地图并输出经证据门控校验的空间推理答案。
+    steps:
+    - Perceiver 智能体解析当前帧线索并在已有 3D 地图上测量，显式识别缺失的空间信息。
+    - Reconstructor 智能体针对缺失线索主动挑选新视频帧，提取互补几何证据写回更新 3D 地图，交替精化。
+    - 通过 Evidence Gate 过滤不可靠猜测，仅将验证后的空间线索提交给 Reasoner 完成推理。
+    formulas: []
+    train: 免训：即插即用的多智能体 3D 地图递归演化与证据门控推理流程。
+    diff: 区别于单次固定采帧或纯 2D 帧检索，把 3D 地图量测与主动选帧写回做成从粗到细的闭环记忆演进。
+    limits: 聚焦视频空间理解与问答基准，尚未直接接入生成式视频渲染器的在线帧条件回传。
+    has_abstract: true
+  concepts:
+  - 显式3D缓存
+  - 记忆写入淘汰
+  - 训练无关

@@ -20703,6 +20703,46 @@ papers:
     - https://api2.openreview.net/notes/search
     - https://api.crossref.org/works
     verification_outcome: no_publication_evidence
+  worldpace:
+    status: submitted
+    year: 2026
+    source: https://arxiv.org/abs/2612.40834
+    evidence: 2026-12-28 入库三层核验：arXiv 2612.40834 export API（HTTP 200）comments 明确标注「21 pages, 10 figures, CVPR 2027 Submission」，journal_ref 为空；OpenReview notes/search（HTTP 200）无同题记录；Crossref（HTTP 200）无正式出版记录。依据 Submitted 不等同 Accepted 规则定为 submitted（投稿中，不挂会议徽标、不晋档）。
+    verification_confidence: medium
+    checked_at: '2026-12-28'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.40834
+    - https://arxiv.org/abs/2612.40834
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  vs-code-bench:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.34255
+    evidence: 2026-12-28 入库三层核验：arXiv 2612.34255 export API 与 abs 页（HTTP 200）comments 仅含页数与代码/数据集链接，journal_ref 为空；官方 GitHub 仓库（https://github.com/Zed-deZ/VS-Code-Bench，HTTP 200）BibTeX 标为 arXiv 预印本；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式发表记录。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-28'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.34255
+    - https://arxiv.org/abs/2612.34255
+    - https://github.com/Zed-deZ/VS-Code-Bench
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  re3d:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.39166
+    evidence: 2026-12-28 入库三层核验：arXiv 2612.39166 export API 与 abs 页（HTTP 200）comments 为「30 pages, including supplementary material」，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式发表记录。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-28'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.39166
+    - https://arxiv.org/abs/2612.39166
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
 project_shortlist:
   位置时间寻址:
     worldtrace: 优先读：把记忆内容与位置地址分开，借鉴分布内虚拟位置重写；适合先做推理期位置消融。
