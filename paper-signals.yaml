@@ -20743,6 +20743,328 @@ papers:
     - https://api2.openreview.net/notes/search
     - https://api.crossref.org/works
     verification_outcome: no_publication_evidence
+  polyphony:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.42579
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.42579 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42579
+    - https://arxiv.org/abs/2612.42579
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  evo4d:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45392
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.45392 export API 与 abs 页（HTTP 200）comments 为「28 pages, 11 figures, 15 tables. Project page: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45392
+    - https://arxiv.org/abs/2612.45392
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://jzr99.github.io/Evo4D/
+    verification_outcome: no_publication_evidence
+  reelvolve:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45391
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.45391 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45391
+    - https://arxiv.org/abs/2612.45391
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://reelvolve.github.io/
+    verification_outcome: no_publication_evidence
+  codevfx:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.44984
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.44984 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.44984
+    - https://arxiv.org/abs/2612.44984
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  proxyanything:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.42000
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.42000 export API 与 abs 页（HTTP 200）comments 为「17 pages, 10 figures, 9 tables. Project page: this https URL Code: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42000
+    - https://arxiv.org/abs/2612.42000
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://wangpuyi.github.io/ProxyAnything-page/
+    - https://github.com/wangpuyi/ProxyAnything
+    verification_outcome: no_publication_evidence
+  livehuman-omni:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.42025
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.42025 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42025
+    - https://arxiv.org/abs/2612.42025
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://tjielee.github.io/LiveHuman-Omni/
+    verification_outcome: no_publication_evidence
+  spectralmemory:
+    status: accepted
+    name: AAAI
+    year: 2027
+    track: unknown
+    source: https://arxiv.org/abs/2612.42023
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.42023 export API 与 abs 页（HTTP 200）comments 明确声明「Extended version of the paper accepted at AAAI 2027. 14 pages, 5 figures, 10 tables」，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无同题发表记录。依据作者 arXiv 录用声明定为 accepted（AAAI 2027），因 comments 未写明主会或研讨会/演示赛道，按规则 track 记 unknown 不晋档。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42023
+    - https://arxiv.org/abs/2612.42023
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: confirmed_publication
+  recollage:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43692
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.43692 export API 与 abs 页（HTTP 200）comments 为「Project page: this https URL」，journal_ref 为空；OpenReview notes/search（HTTP 200）命中同题撤稿记录（forum LjRDVQgLtJ，sim=1.0、作者姓氏命中，venue 为 ICLR 2027 Conference Withdrawn Submission）；官方项目页（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版记录。依撤稿条目 name 留空规则维持 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43692
+    - https://arxiv.org/abs/2612.43692
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://vicky0522.github.io/recollage-webpage/
+    - https://openreview.net/forum?id=LjRDVQgLtJ
+    verification_outcome: no_publication_evidence
+  condishot:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43285
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.43285 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43285
+    - https://arxiv.org/abs/2612.43285
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  vilm:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43557
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.43557 export API 与 abs 页（HTTP 200）comments 与 journal_ref 均为空；OpenReview notes/search（HTTP 200）检索返回的『Latent Spatial Memory for Video World Models』（forum sduHZ2U3Fx，sim=0.60）经摘要核对系既有节点 Mirage（arXiv:2606.09828）之在审条目而非本文，无本文同题记录；Crossref（HTTP 200）无出版记录。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43557
+    - https://arxiv.org/abs/2612.43557
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  relay-forcing:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43772
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.43772 export API 与 abs 页（HTTP 200）comments 为「Code, Data and Models: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43772
+    - https://arxiv.org/abs/2612.43772
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://github.com/mvp-ai-lab/Relay-Forcing
+    verification_outcome: no_publication_evidence
+  phystory:
+    status: technical_report
+    year: 2026
+    source: https://arxiv.org/abs/2612.42818
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.42818 export API 与 abs 页（HTTP 200）comments 明确标注「Technical Report, 54 pages. Project page: this https URL」，journal_ref 为空；官方项目页（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无录用或出版匹配。按规则定为 technical_report。'
+    verification_confidence: high
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42818
+    - https://arxiv.org/abs/2612.42818
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://evophys.com/models/phystory/
+    verification_outcome: no_publication_evidence
+  pacekv:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.44317
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.44317 export API 与 abs 页（HTTP 200）comments 为「25 pages, 10 figures」，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.44317
+    - https://arxiv.org/abs/2612.44317
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  styleslot:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.41771
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.41771 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.41771
+    - https://arxiv.org/abs/2612.41771
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  freeid:
+    status: accepted
+    name: ICLR
+    year: 2027
+    track: main
+    source: https://arxiv.org/abs/2612.43222
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.43222 export API 与 abs 页（HTTP 200）comments 明确声明「Accepted at ICLR 2027. Project page: this https URL」，OpenReview notes/search（HTTP 200）命中同题 ICLR 2027 主会投稿门户（forum 9eaH7FWdY7，sim=1.0，venue 为 ICLR 2027 Conference Submission）；Crossref（HTTP 200）无正式出版记录。依据作者 arXiv 录用声明与 OpenReview 主会门户互证定为 accepted（ICLR 2027，track=main）。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43222
+    - https://arxiv.org/abs/2612.43222
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://ignoww.github.io/FreeID_project/
+    - https://openreview.net/forum?id=9eaH7FWdY7
+    verification_outcome: confirmed_publication
+  evofx:
+    status: technical_report
+    year: 2026
+    source: https://arxiv.org/abs/2612.44709
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.44709 export API 与 abs 页（HTTP 200）comments 明确标注「Technical report. Project page and video demonstrations: this https URL」，journal_ref 为空；官方项目页（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无录用或出版匹配。按规则定为 technical_report。'
+    verification_confidence: high
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.44709
+    - https://arxiv.org/abs/2612.44709
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://glimmer-antgroup.github.io/EvoFX
+    verification_outcome: no_publication_evidence
+  steprelay:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.41961
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.41961 export API 与 abs 页（HTTP 200）comments 为「21 pages, 10 figures. Code available at this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.41961
+    - https://arxiv.org/abs/2612.41961
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://github.com/MelonGroup-MM/StepRelay
+    verification_outcome: no_publication_evidence
+  specahead:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.41851
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.41851 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.41851
+    - https://arxiv.org/abs/2612.41851
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  adaptive-spatiotemporal-summaries:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43154
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.43154 export API 与 abs 页（HTTP 200）comments 为「26 pages, 12 figures, 38 tables. Reference implementation, experimental results, and video demonstrations: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43154
+    - https://arxiv.org/abs/2612.43154
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://github.com/oramada/subquadratic-video-attention
+    verification_outcome: no_publication_evidence
+  cinecodebench:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.44383
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.44383 export API 与 abs 页（HTTP 200）comments 为空，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.44383
+    - https://arxiv.org/abs/2612.44383
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  momobench:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43194
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.43194 export API 与 abs 页（HTTP 200）comments 为「19 pages, 8 pages main body. Project page: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43194
+    - https://arxiv.org/abs/2612.43194
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://ernie-research.github.io/MoMoBench/
+    verification_outcome: no_publication_evidence
+  feedforward-wm-occlusion:
+    status: accepted
+    name: ICLR
+    year: 2027
+    track: main
+    source: https://arxiv.org/abs/2612.43294
+    evidence: 2026-12-30 入库三层核验：arXiv 2612.43294 export API 与 abs 页（HTTP 200）comments 明确声明「Accepted at ICLR 2027. 27 pages, 9 figures, 12 tables」，OpenReview notes/search（HTTP 200）命中同题 ICLR 2027 主会投稿门户（forum 2KvSYrWwH6，sim=0.923，venue 为 ICLR 2027 Conference Submission）；Crossref（HTTP 200）无正式出版记录。依据作者 arXiv 录用声明与 OpenReview 主会门户互证定为 accepted（ICLR 2027，track=main）。
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43294
+    - https://arxiv.org/abs/2612.43294
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://openreview.net/forum?id=2KvSYrWwH6
+    verification_outcome: confirmed_publication
+  terraweld:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.42213
+    evidence: '2026-12-30 入库三层核验：arXiv 2612.42213 export API 与 abs 页（HTTP 200）comments 为「Project page: this https URL」，journal_ref 为空；官方项目页/仓库（HTTP 200）未见会议或期刊录用声明；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-30'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.42213
+    - https://arxiv.org/abs/2612.42213
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://ealicesora.github.io/TerraWeld/
+    verification_outcome: no_publication_evidence
 project_shortlist:
   位置时间寻址:
     worldtrace: 优先读：把记忆内容与位置地址分开，借鉴分布内虚拟位置重写；适合先做推理期位置消融。
