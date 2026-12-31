@@ -21065,6 +21065,329 @@ papers:
     - https://api.crossref.org/works
     - https://ealicesora.github.io/TerraWeld/
     verification_outcome: no_publication_evidence
+  streamingr2v:
+    status: submitted
+    name: ICLR 2027
+    year: 2026
+    source: https://openreview.net/forum?id=CU4qmjUYtR
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46912 export API 与 abs 页（HTTP 200）comments 为「31 pages, 17 figures」，journal_ref 为空；OpenReview notes/search（HTTP 200）命中同题在审记录（forum CU4qmjUYtR，sim=1.0，venue 为 ICLR 2027 Conference Submission）；项目页 https://sr2v-demo.github.io/（HTTP 200） 与 Crossref（HTTP 200）均未见正式录用声明。按规则定为 submitted（ICLR 2027 在审）。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46912
+    - https://arxiv.org/abs/2612.46912
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://sr2v-demo.github.io/
+    - https://openreview.net/forum?id=CU4qmjUYtR
+    verification_outcome: no_publication_evidence
+  gwm-elysium-v1:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45408
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45408 export API 与 abs 页（HTTP 200）comments 为「空」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45408
+    - https://arxiv.org/abs/2612.45408
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  yimu:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45409
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45409 export API 与 abs 页（HTTP 200）comments 为「22 pages, 16 figures」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45409
+    - https://arxiv.org/abs/2612.45409
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  worldbind-surfel:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.47186
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.47186 export API 与 abs 页（HTTP 200）comments 为「Project page: https://jarrentwu1031.github.io/WorldBind; Code: https://github.com/TencentARC/WorldBind」，journal_ref 为空；项目页核查：https://jarrentwu1031.github.io/WorldBind（HTTP 200）、https://github.com/TencentARC/WorldBind（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.47186
+    - https://arxiv.org/abs/2612.47186
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://jarrentwu1031.github.io/WorldBind
+    - https://github.com/TencentARC/WorldBind
+    verification_outcome: no_publication_evidence
+  genfusion360:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.47188
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.47188 export API 与 abs 页（HTTP 200）comments 为「Project Page: https://sibo2rr.github.io/GenFusion360/」，journal_ref 为空；项目页核查：https://sibo2rr.github.io/GenFusion360/（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.47188
+    - https://arxiv.org/abs/2612.47188
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://sibo2rr.github.io/GenFusion360/
+    verification_outcome: no_publication_evidence
+  panoexchange:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.47118
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.47118 export API 与 abs 页（HTTP 200）comments 为「Project Page: https://haowensun-me.github.io/panoexchange」，journal_ref 为空；项目页核查：https://haowensun-me.github.io/panoexchange（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.47118
+    - https://arxiv.org/abs/2612.47118
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://haowensun-me.github.io/panoexchange
+    verification_outcome: no_publication_evidence
+  mackey-se3-rope:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46967
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.46967 export API 与 abs 页（HTTP 200）comments 为「34 pages, 11 figures, 21 tables, including appendices and references. Heyun Zhang and Yabo Chen contributed equally. Yuan Shen and Xuelong Li are corresponding authors. Project page: https://zhy-tdt.github.io/Mackey-SE3-RoPE/」，journal_ref 为空；项目页核查：https://zhy-tdt.github.io/Mackey-SE3-RoPE/（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46967
+    - https://arxiv.org/abs/2612.46967
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://zhy-tdt.github.io/Mackey-SE3-RoPE/
+    verification_outcome: no_publication_evidence
+  riffattention:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46189
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46189 export API 与 abs 页（HTTP 200）comments 为「21 pages, 13 figures, 9 tables. Yihan Guo and Xin Liu contributed equally. Code for RiffAttention is available at https://github.com/amap-cvlab/RiffAttention」，journal_ref 为空；项目页核查：https://github.com/amap-cvlab/RiffAttention（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46189
+    - https://arxiv.org/abs/2612.46189
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://github.com/amap-cvlab/RiffAttention
+    verification_outcome: no_publication_evidence
+  sol-attn2:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45446
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45446 export API 与 abs 页（HTTP 200）comments 为「空」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45446
+    - https://arxiv.org/abs/2612.45446
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  profit-c2v:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45812
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45812 export API 与 abs 页（HTTP 200）comments 为「空」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45812
+    - https://arxiv.org/abs/2612.45812
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  pixelworld:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.47147
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.47147 export API 与 abs 页（HTTP 200）comments 为「33 pages. Project page: https://spherelab.ai/PixelWorld ; Code: https://github.com/Sphere-AI-Lab/PixelWorld」，journal_ref 为空；项目页核查：https://spherelab.ai/PixelWorld（HTTP 200）、https://github.com/Sphere-AI-Lab/PixelWorld（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.47147
+    - https://arxiv.org/abs/2612.47147
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://spherelab.ai/PixelWorld
+    - https://github.com/Sphere-AI-Lab/PixelWorld
+    verification_outcome: no_publication_evidence
+  codeworld-bench:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45348
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45348 export API 与 abs 页（HTTP 200）comments 为「空」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45348
+    - https://arxiv.org/abs/2612.45348
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  openworld-consistentwm:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.45474
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.45474 export API 与 abs 页（HTTP 200）comments 为「空」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45474
+    - https://arxiv.org/abs/2612.45474
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  baram:
+    status: technical_report
+    year: 2026
+    source: https://arxiv.org/abs/2612.46015
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.46015 export API 与 abs 页（HTTP 200）标题/comments 明确标注技术报告（title=Baram Technical Report: Real-Time Audio-Driven Talking-Avatar Video Generation，comments=「」），journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无会议或期刊录用记录。按规则定为 technical_report。'
+    verification_confidence: high
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46015
+    - https://arxiv.org/abs/2612.46015
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  blockfit:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46412
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46412 export API 与 abs 页（HTTP 200）comments 为「9 pages, 3 figures, 2 tables」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46412
+    - https://arxiv.org/abs/2612.46412
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  compworld:
+    status: accepted
+    name: ICLR
+    year: 2027
+    track: main
+    source: https://arxiv.org/abs/2612.46951
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46951 export API 与 abs 页（HTTP 200）comments 明确声明「Accepted at ICLR 2027」；OpenReview notes/search（HTTP 200）命中同题 ICLR 2027 主会投稿门户（forum BxU6L1tdoD，sim=1.0，venue 为 ICLR 2027 Conference Submission）；项目页核查：无外链项目页；Crossref（HTTP 200）无正式出版记录。依据作者 arXiv 录用声明与 OpenReview 主会门户互证定为 accepted（ICLR 2027，track=main）。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46951
+    - https://arxiv.org/abs/2612.46951
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://openreview.net/forum?id=BxU6L1tdoD
+    verification_outcome: confirmed_publication
+  guidestar:
+    status: accepted
+    name: AAAI
+    year: 2027
+    track: unknown
+    source: https://arxiv.org/abs/2612.46257
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46257 export API 与 abs 页（HTTP 200）comments 明确声明「Accepted by AAAI 2027」，journal_ref 为空；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无同题发表记录。依据作者 arXiv 录用声明定为 accepted（AAAI 2027），因 comments 未写明主会或研讨会/演示赛道，按规则 track 记 unknown 不晋档。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46257
+    - https://arxiv.org/abs/2612.46257
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: confirmed_publication
+  odo3r:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46116
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46116 export API 与 abs 页（HTTP 200）comments 为「28 pages, 15 figures」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46116
+    - https://arxiv.org/abs/2612.46116
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  vividworld:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46643
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.46643 export API 与 abs 页（HTTP 200）comments 为「23 pages, 11 figures. Project page: https://zylinh.github.io/VividWorld/」，journal_ref 为空；项目页核查：https://zylinh.github.io/VividWorld/（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46643
+    - https://arxiv.org/abs/2612.46643
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://zylinh.github.io/VividWorld/
+    verification_outcome: no_publication_evidence
+  worldclaw-2-0:
+    status: technical_report
+    year: 2026
+    source: https://arxiv.org/abs/2612.43629
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.43629 export API 与 abs 页（HTTP 200）标题/comments 明确标注技术报告（title=WorldClaw 2.0: Agentic Generation of Interactive 3D Worlds，comments=「Technical Report, 23 pages, 12 figures. Project page: https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw」），journal_ref 为空；项目页核查：https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw（HTTP 200）；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无会议或期刊录用记录。按规则定为 technical_report。'
+    verification_confidence: high
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43629
+    - https://arxiv.org/abs/2612.43629
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://tencent-hunyuan.github.io/Hunyuan3D-WorldClaw
+    verification_outcome: no_publication_evidence
+  rekey:
+    status: accepted
+    name: ICLR
+    year: 2027
+    track: main
+    source: https://arxiv.org/abs/2612.45908
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.45908 export API 与 abs 页（HTTP 200）comments 明确声明「Accepted at ICLR 2027. Project page: https://lxh118.github.io/ReKey/」；OpenReview notes/search（HTTP 200）命中同题 ICLR 2027 主会投稿门户（forum YWi98AoEac，sim=1.0，venue 为 ICLR 2027 Conference Submission）；项目页核查：https://lxh118.github.io/ReKey/（HTTP 200）；Crossref（HTTP 200）无正式出版记录。依据作者 arXiv 录用声明与 OpenReview 主会门户互证定为 accepted（ICLR 2027，track=main）。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.45908
+    - https://arxiv.org/abs/2612.45908
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://lxh118.github.io/ReKey/
+    - https://openreview.net/forum?id=YWi98AoEac
+    verification_outcome: confirmed_publication
+  lumifield:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.46125
+    evidence: 2026-12-31 入库三层核验：arXiv 2612.46125 export API 与 abs 页（HTTP 200）comments 为「10 pages, 6 figures, 4 tables」，journal_ref 为空；项目页核查：无外链项目页；OpenReview notes/search（HTTP 200）与 Crossref（HTTP 200）均无正式录用或出版匹配。按规则定为 preprint。
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.46125
+    - https://arxiv.org/abs/2612.46125
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    verification_outcome: no_publication_evidence
+  perceive-remember-respond:
+    status: preprint
+    year: 2026
+    source: https://arxiv.org/abs/2612.43209
+    evidence: '2026-12-31 入库三层核验：arXiv 2612.43209 export API 与 abs 页（HTTP 200）comments 为「Project page: https://haoran-jia.github.io/Awesome-Interactive-Streaming-Video-Generation/」，journal_ref 为空；项目页核查：https://haoran-jia.github.io/Awesome-Interactive-Streaming-Video-Generation/（HTTP 200）；OpenReview notes/search（HTTP 200）仅命中 Public_Article（forum b0SRcm3XIz，venue=arXiv），Crossref（HTTP 200）无正式出版记录。按规则定为 preprint。'
+    verification_confidence: medium
+    checked_at: '2026-12-31'
+    checked_sources:
+    - https://export.arxiv.org/api/query?id_list=2612.43209
+    - https://arxiv.org/abs/2612.43209
+    - https://api2.openreview.net/notes/search
+    - https://api.crossref.org/works
+    - https://haoran-jia.github.io/Awesome-Interactive-Streaming-Video-Generation/
+    - https://openreview.net/forum?id=b0SRcm3XIz
+    verification_outcome: no_publication_evidence
 project_shortlist:
   位置时间寻址:
     worldtrace: 优先读：把记忆内容与位置地址分开，借鉴分布内虚拟位置重写；适合先做推理期位置消融。
